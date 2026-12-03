@@ -15,7 +15,10 @@ body{font:16px/1.5 "Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-s
 button{font:inherit;cursor:pointer;color:inherit}
 .top{background:#1c1c1c;color:#fff;padding:12px 18px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
 .logo{width:28px;height:28px;border-radius:50%;background:radial-gradient(circle,#1c1c1c 0 26%,#fff 28% 36%,#1c1c1c 38% 50%,#b6b6b6 52% 64%,#e3e3e3 66% 100%);flex:none}
-.top b{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top b{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.lng{display:flex;background:#2b2b2b;border-radius:99px;padding:3px;flex:none}
+.lng button{border:0;background:none;color:#b6b6b6;font-size:13px;font-weight:600;padding:5px 11px;border-radius:99px;min-height:30px}
+.lng button.on{background:#fff;color:#1c1c1c}
 .prog{height:4px;background:#2b2b2b}.prog i{display:block;height:100%;width:0;background:var(--g);transition:width .3s}
 .wrap{max-width:640px;margin:0 auto;padding:20px 16px 120px}
 .step{animation:fwd .28s cubic-bezier(.2,.8,.2,1)}.step.back{animation-name:bwd}@keyframes fwd{from{transform:translateX(24px);opacity:.4}to{transform:none;opacity:1}}@keyframes bwd{from{transform:translateX(-24px);opacity:.4}to{transform:none;opacity:1}}
@@ -82,7 +85,7 @@ input.other:focus,textarea:focus{outline:none;border-color:var(--g);box-shadow:0
 .kopt{display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;border:1.5px solid var(--line);background:#fff;border-radius:12px;min-height:60px;padding:6px 3px;font-size:11.5px;letter-spacing:-.01em;font-weight:600;line-height:1.2;color:var(--ink2);transition:background .15s,border-color .15s}
 .kopt.on{background:var(--g);border-color:var(--g);color:#fff;animation:pop .25s ease}
 .kopt span{display:block;max-width:100%;overflow-wrap:anywhere;word-break:break-word;-webkit-hyphens:auto;hyphens:auto}
-@media(max-width:380px){.kopts{gap:4px}.kopt{font-size:10.5px;padding:5px 2px;min-height:64px}}
+@media(max-width:420px){.kopts{grid-template-columns:repeat(6,minmax(0,1fr))}.kopt{grid-column:span 2;font-size:13px;min-height:50px;padding:6px 4px}.kopt:nth-child(n+4){grid-column:span 3}.kopt span{overflow-wrap:normal;word-break:normal}}
 .rate-frame{border:2px solid var(--g);border-radius:16px;padding:14px;background:var(--g50);margin-bottom:6px}
 .rate-frame .q{margin-top:10px}
 .ends{display:flex;justify-content:space-between;gap:8px;color:var(--mut);font-size:13px;margin-top:8px}
@@ -104,7 +107,7 @@ input.other:focus,textarea:focus{outline:none;border-color:var(--g);box-shadow:0
 </style>
 </head>
 <body>
-<header class="top"><b>Опрос: новый Social Impact</b></header>
+<header class="top"><b id="ttl">Опрос: новый Social Impact</b><div class="lng" role="group" aria-label="Язык / Тіл"><button type="button" data-l="ru">Рус</button><button type="button" data-l="kz">Қаз</button></div></header>
 <div class="prog"><i id="prog"></i></div>
 <main class="wrap" id="main"></main>
 <div class="foot" id="foot"><div class="in"><button class="btn sec" id="back" type="button">Назад</button><button class="btn" id="next" type="button">Далее</button></div></div>
@@ -140,6 +143,67 @@ const KSHORT=["Нравится","Так и должно быть","Всё ра�
 const ASIS="data:image/jpeg;base64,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";
 const ROLES=["Руководитель / основатель","Продукт / операционка","Маркетинг / PR","HR / образование","Отчётность / финансы","Другое"];
 
+
+const KZ={
+"Опрос: новый Social Impact":"Сауалнама: жаңа Social Impact",
+"Помогите улучшить Social Impact":"Social Impact-ті жақсартуға көмектесіңіз",
+"Это прототип нового интерфейса. Нет правильных ответов: нам важно ваше мнение. Опрос анонимный, займёт 5–7 минут. Вы оцените 8 возможностей, расставите приоритеты по активностям и ответите на один вопрос.":"Бұл жаңа интерфейстің прототипі. Дұрыс не бұрыс жауап жоқ: бізге сіздің пікіріңіз маңызды. Сауалнама анонимді, 5–7 минут алады. Сіз 8 мүмкіндікті бағалайсыз, белсенділіктердің басымдығын белгілейсіз және бір сұраққа жауап бересіз.",
+"Кто вы в компании?":"Компанияда қандай рөлдесіз?",
+"Руководитель / основатель":"Басшы / құрылтайшы","Продукт / операционка":"Өнім / операциялық жұмыс","Маркетинг / PR":"Маркетинг / PR","HR / образование":"HR / білім беру","Отчётность / финансы":"Есептілік / қаржы","Другое":"Басқа",
+"Напишите свой вариант":"Өз нұсқаңызды жазыңыз","Свой вариант":"Өз нұсқаңыз","Минимум 2 символа":"Кемінде 2 таңба",
+"Возможность":"Мүмкіндік","из":"/",
+"Сейчас":"Қазір","Будет":"Жаңа нұсқа","Как это выглядит":"Бұл қалай көрінеді","Текущий блок баланса":"Қазіргі баланс блогы",
+"Как вы к этому отнесётесь?":"Бұған қалай қарайсыз?","Если это есть":"Егер бұл болса","Если этого нет":"Егер бұл болмаса",
+"Нравится":"Ұнайды","Так и должно быть":"Солай болуы керек","Всё равно":"Бәрібір","Смирюсь":"Көнемін","Не нравится":"Ұнамайды",
+"Мне это понравится":"Маған бұл ұнайды","Мне всё равно":"Маған бәрібір","Могу смириться":"Көнуге болады","Мне это не понравится":"Маған бұл ұнамайды",
+"С чего бы вы начали?":"Неден бастар едіңіз?",
+"Расставьте активности от самой приоритетной (1) к наименее важной стрелками. Отметьте «В квартал» у тех, что реально возьмёте в этом квартале.":"Белсенділіктерді ең басымынан (1) ең аз маңыздысына дейін көрсеткілермен орналастырыңыз. Осы тоқсанда нақты орындайтындарыңызға «Тоқсанға» деп белгі қойыңыз.",
+"★ В квартал: ":"★ Тоқсанға: ","В квартал":"Тоқсанға","Ваш топ-3":"Сіздің топ-3","Остальные":"Қалғандары",
+"Перетащить":"Сүйреп жылжыту","Выше":"Жоғары","Ниже":"Төмен","баллов":"балл",
+"Обязательные":"Міндетті","Образование":"Білім беру","Мероприятия":"Іс-шаралар","Соц. вклад":"Әлеум. үлес",
+"Сдайте отчётность своевременно":"Есептілікті уақтылы тапсырыңыз",
+"Заполните профиль компании":"Компания профилін толтырыңыз",
+"Опубликуйте ИИ-решение на витрине AlemPlus":"AlemPlus витринасында ЖИ-шешімді жариялаңыз",
+"Стенд на Digital Bridge":"Digital Bridge-дегі стенд",
+"Стажировка Tomorrow School: запрос на стажёра":"Tomorrow School тағылымдамасы: тағылымдамашыға сұраныс",
+"Примите на стажировку студентов университетов":"Университет студенттерін тағылымдамаға қабылдаңыз",
+"Опубликуйте пост о достижениях компании на портале":"Порталда компания жетістіктері туралы пост жариялаңыз",
+"Приведите IT-компанию в Astana Hub":"Astana Hub-қа IT-компания әкеліңіз",
+"Проведите IT-мероприятие совместно с региональным хабом":"Өңірлік хабпен бірлесіп IT-іс-шара өткізіңіз",
+"Станьте спикером от лица компании на IT-мероприятиях":"IT-іс-шараларда компания атынан спикер болыңыз",
+"Безвозмездно предоставьте IT-продукт для автоматизации процессов":"Процестерді автоматтандыру үшін IT-өнімді өтеусіз ұсыныңыз",
+"Участвуйте в мероприятиях, проводимых Astana Hub":"Astana Hub өткізетін іс-шараларға қатысыңыз",
+"Блок «Ваш вклад» с остатком до плана":"Жоспарға дейінгі қалдығы бар «Сіздің үлесіңіз» блогы",
+"Фильтры по категориям и поиск по активностям":"Санаттар бойынша сүзгілер және белсенділіктер бойынша іздеу",
+"Сохранённые активности (избранное)":"Сақталған белсенділіктер (таңдаулылар)",
+"Блок «Рекомендуем выполнить»":"«Орындауды ұсынамыз» блогы",
+"Страница активности: инструкция, критерии, баллы":"Белсенділік беті: нұсқаулық, критерийлер, балдар",
+"Статусы и подтверждение выполнения":"Мәртебелер және орындалуды растау",
+"Напоминания о дедлайнах":"Дедлайндар туралы еске салғыштар",
+"Автозасчёт баллов через интеграции (AlemPlus, Digital Bridge, Tomorrow School)":"Интеграциялар арқылы балдарды автоматты есептеу (AlemPlus, Digital Bridge, Tomorrow School)",
+"Как вам в целом Social Impact? Как вы находите нужное?":"Жалпы Social Impact сізге қалай? Қажетті нәрсені қалай табасыз?",
+"Что нравится?":"Не ұнайды?","Что не нравится?":"Не ұнамайды?","Что хотели бы добавить?":"Тағы не қосқыңыз келеді?","Затычки: что мешает?":"Кедергілер: не бөгет болады?",
+"Последний вопрос":"Соңғы сұрақ","Оцените от 1 до 5":"1-ден 5-ке дейін бағалаңыз",
+"Насколько легко вам сейчас найти подходящую активность и понять, сколько баллов вам осталось?":"Қазір өзіңізге лайық белсенділікті табу және қанша балл қалғанын түсіну сізге қаншалықты оңай?",
+"1 — очень сложно":"1 — өте қиын","5 — очень легко":"5 — өте оңай",
+"Чего вам не хватает в модуле? (необязательно)":"Модульде сізге не жетіспейді? (міндетті емес)",
+"Спасибо!":"Рақмет!","Ответ сохранён.":"Жауап сақталды.","Пройти опрос заново":"Сауалнаманы қайта өту",
+"Назад":"Артқа","Далее":"Әрі қарай","Начать":"Бастау","Отправить":"Жіберу","Отправляем…":"Жіберілуде…",
+"Не удалось отправить. Проверьте интернет и нажмите «Отправить» ещё раз.":"Жіберу мүмкін болмады. Интернетті тексеріп, «Жіберу» түймесін қайта басыңыз."
+};
+const MOCK_KZ={
+F2:'<div class="bar" style="margin:0 0 6px"><i style="width:75%"></i></div>Баланс: <b>80-нен 60</b> · жоспарға дейін <b>20</b> балл қалды',
+F3:'<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip">Барлығы</span><span class="chip">Міндетті</span><span class="chip">PR</span><span class="chip">Іс-шаралар</span></div><div class="chip" style="margin-top:8px;display:inline-block">Іздеу: «тағылымдама»</div>',
+F5:'<span class="heart on" style="display:inline-grid;place-items:center">♥</span> Белсенділікті «кейінге» қалдырып, оған бір басумен оралу',
+F6:'Қазір орындауға тұрарлық үш белсенділік: жақын мерзім, аз күш, көп балл',
+F7:'<b>Қалай орындау керек</b><br>1. Бірінші қадам<br>2. Екінші қадам<br><b>Орындалды деп не саналады</b> · <b>Қанша балл</b>',
+F8:'<span class="chip">Басталмаған</span> <span class="chip hard">Тексерілуде</span> <span class="chip pts">Есептелді</span><br><span class="note">Растауды жүктеп, мәртебесін бақылаңыз</span>',
+F9:'<span class="chip dl">20 қаңтарға дейін</span> Мерзімге 7 күн және 1 күн қалғанда поштаға және кабинетке хабарлама келеді',
+F11:'Сіз іс-шараға қатысасыз, балдар <b>өздігінен есептеледі</b>, растауды жүктеу қажет емес'
+};
+const LKEY="si_survey_lang";
+let lang=(()=>{try{const q=new URLSearchParams(location.search).get("lang");if(q==="kz"||q==="kk")return "kz";if(q==="ru")return "ru";const v=localStorage.getItem(LKEY);if(v==="kz"||v==="ru")return v}catch(e){}return /^kk/i.test(navigator.language||"")?"kz":"ru"})();
+const T=x=>lang==="kz"&&KZ[x]!=null?KZ[x]:x;
 let sv,sending=false,err="",dir="fwd",flashId=0,upId=0;
 const KEY="si_survey_draft_v2";
 const API="https://script.google.com/macros/s/AKfycbw9NpA2j53LPxJnwfpqUOm9fnhmvtRyRQ7h6D36kDqmg46RXms3ba23J1JU8ime1XI/exec";
@@ -164,64 +228,64 @@ function ok(){const s=sv.step;
 function render(b){
   const s=sv.step;
   if(s===0){
-    b.appendChild(h("h2","","Помогите улучшить Social Impact"));
-    b.appendChild(h("p","muted","Это прототип нового интерфейса. Нет правильных ответов: нам важно ваше мнение. Опрос анонимный, займёт 5–7 минут. Вы оцените 8 возможностей, расставите приоритеты по активностям и ответите на один вопрос."));
-    const c=h("div","card");c.appendChild(h("p","q","Кто вы в компании?"));const o=h("div","opts");
-    ROLES.forEach(r=>{const x=h("button","opt"+(sv.role===r?" on":""));x.type="button";x.setAttribute("aria-pressed",sv.role===r);x.appendChild(h("span","mk"));x.appendChild(h("span","",r));x.onclick=()=>{sv.role=r;buzz();draw(true);if(r==="Другое"){const f=$("roleOther");f&&f.focus()}else $("next").focus({preventScroll:true})};o.appendChild(x)});
+    b.appendChild(h("h2","",T("Помогите улучшить Social Impact")));
+    b.appendChild(h("p","muted",T("Это прототип нового интерфейса. Нет правильных ответов: нам важно ваше мнение. Опрос анонимный, займёт 5–7 минут. Вы оцените 8 возможностей, расставите приоритеты по активностям и ответите на один вопрос.")));;
+    const c=h("div","card");c.appendChild(h("p","q",T("Кто вы в компании?")));const o=h("div","opts");
+    ROLES.forEach(r=>{const x=h("button","opt"+(sv.role===r?" on":""));x.type="button";x.setAttribute("aria-pressed",sv.role===r);x.appendChild(h("span","mk"));x.appendChild(h("span","",T(r)));x.onclick=()=>{sv.role=r;buzz();draw(true);if(r==="Другое"){const f=$("roleOther");f&&f.focus()}else $("next").focus({preventScroll:true})};o.appendChild(x)});
     c.appendChild(o);
-    if(sv.role==="Другое"){const f=h("input","other");f.id="roleOther";f.type="text";f.maxLength=200;f.placeholder="Напишите свой вариант";f.setAttribute("aria-label","Свой вариант");f.value=sv.roleOther||"";const hn=h("div","hint","Минимум 2 символа");hn.id="roleHint";const upd=()=>{const n=(sv.roleOther||"").trim().length;hn.classList.toggle("bad",n===1);f.setAttribute("aria-invalid",n===1)};f.setAttribute("aria-describedby","roleHint");f.oninput=()=>{sv.roleOther=f.value;saveDraft();upd();$("next").disabled=sending||!ok()};c.appendChild(f);c.appendChild(hn);upd()}
+    if(sv.role==="Другое"){const f=h("input","other");f.id="roleOther";f.type="text";f.maxLength=200;f.placeholder=T("Напишите свой вариант");f.setAttribute("aria-label",T("Свой вариант"));f.value=sv.roleOther||"";const hn=h("div","hint",T("Минимум 2 символа"));hn.id="roleHint";const upd=()=>{const n=(sv.roleOther||"").trim().length;hn.classList.toggle("bad",n===1);f.setAttribute("aria-invalid",n===1)};f.setAttribute("aria-describedby","roleHint");f.oninput=()=>{sv.roleOther=f.value;saveDraft();upd();$("next").disabled=sending||!ok()};c.appendChild(f);c.appendChild(hn);upd()}
     b.appendChild(c);
   } else if(s>=1&&s<=NF){
     const f=FEATS[s-1];sv.kano[f.id]=sv.kano[f.id]||[0,0];
-    const fc=h("div","feat-card");fc.appendChild(h("span","lbl","Возможность "+s+" из "+NF));fc.appendChild(h("h2","",f.name));
+    const fc=h("div","feat-card");fc.appendChild(h("span","lbl",T("Возможность")+" "+s+" "+T("из")+" "+NF));fc.appendChild(h("h2","",T(f.name)));
     const pv=h("div","prev");
-    if(f.id==="F2"){const a=h("div","pane");a.appendChild(h("span","tag","Сейчас"));const im=document.createElement("img");im.src=ASIS;im.alt="Текущий блок баланса";a.appendChild(im);pv.appendChild(a)}
-    const bp=h("div","pane new");bp.appendChild(h("span","tag",f.id==="F2"?"Будет":"Как это выглядит"));const mk=h("div");mk.innerHTML=f.mock;bp.appendChild(mk);pv.appendChild(bp);
+    if(f.id==="F2"){const a=h("div","pane");a.appendChild(h("span","tag",T("Сейчас")));const im=document.createElement("img");im.src=ASIS;im.alt=T("Текущий блок баланса");a.appendChild(im);pv.appendChild(a)}
+    const bp=h("div","pane new");bp.appendChild(h("span","tag",T(f.id==="F2"?"Будет":"Как это выглядит")));const mk=h("div");mk.innerHTML=lang==="kz"&&MOCK_KZ[f.id]?MOCK_KZ[f.id]:f.mock;bp.appendChild(mk);pv.appendChild(bp);
     fc.appendChild(pv);b.appendChild(fc);
-    const c=h("div","card");c.appendChild(h("p","q","Как вы к этому отнесётесь?"));
-    [["Если это есть",0,"yes","✓"],["Если этого нет",1,"no","✕"]].forEach(([q,j,cl,ic])=>{
+    const c=h("div","card");c.appendChild(h("p","q",T("Как вы к этому отнесётесь?")));
+    [["Если это есть",0,"yes","✓"],["Если этого нет",1,"no","✕"]].forEach(([q0,j,cl,ic])=>{const q=T(q0);
       const row=h("div","krow");const kh=h("div","kh");kh.appendChild(h("span","ic "+cl,ic));kh.appendChild(h("span","",q));row.appendChild(kh);
       const o=h("div","kopts");
-      KSHORT.forEach((t,i)=>{const on=sv.kano[f.id][j]===i+1;const x=h("button","kopt"+(on?" on":""));x.appendChild(h("span","",t));x.type="button";x.title=FOPT[i];x.setAttribute("aria-pressed",on);x.setAttribute("aria-label",q+": "+FOPT[i]);
+      KSHORT.forEach((t,i)=>{const on=sv.kano[f.id][j]===i+1;const x=h("button","kopt"+(on?" on":""));x.appendChild(h("span","",T(t)));x.type="button";x.title=T(FOPT[i]);x.setAttribute("aria-pressed",on);x.setAttribute("aria-label",q+": "+T(FOPT[i]));
         x.onclick=()=>{sv.kano[f.id][j]=i+1;buzz();draw(true);if(sv.kano[f.id][0]&&sv.kano[f.id][1])$("next").focus({preventScroll:true})};o.appendChild(x)});
       row.appendChild(o);c.appendChild(row)});
     b.appendChild(c);
   } else if(s===RANK){
-    b.appendChild(h("h2","","С чего бы вы начали?"));
-    b.appendChild(h("p","muted","Расставьте активности от самой приоритетной (1) к наименее важной стрелками. Отметьте «В квартал» у тех, что реально возьмёте в этом квартале."));
-    const nTake=Object.values(sv.take).filter(Boolean).length;b.appendChild(h("span","stat","★ В квартал: "+nTake));
+    b.appendChild(h("h2","",T("С чего бы вы начали?")));
+    b.appendChild(h("p","muted",T("Расставьте активности от самой приоритетной (1) к наименее важной стрелками. Отметьте «В квартал» у тех, что реально возьмёте в этом квартале.")));;
+    const nTake=Object.values(sv.take).filter(Boolean).length;b.appendChild(h("span","stat",T("★ В квартал: ")+nTake));
     const list=h("div");list.id="rklist";b.appendChild(list);
     sv.rank.forEach((id,i)=>{
-      if(i===0)list.appendChild(h("div","zone gold","Ваш топ-3"));
-      if(i===3)list.appendChild(h("div","zone","Остальные"));
+      if(i===0)list.appendChild(h("div","zone gold",T("Ваш топ-3")));
+      if(i===3)list.appendChild(h("div","zone",T("Остальные")));
       const a=byId(id),r=h("div","rk"+(i<3?" top":"")+(flashId===id?(i<3&&upId===id?" up":" flash"):""));r.dataset.id=id;
-      const g=h("button","grip");g.type="button";g.setAttribute("aria-label","Перетащить");g.innerHTML='<svg width="12" height="18" viewBox="0 0 12 18" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="3" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="3" cy="15" r="1.6"/><circle cx="9" cy="15" r="1.6"/></svg>';g.onpointerdown=e=>startDrag(e,r);r.appendChild(g);
+      const g=h("button","grip");g.type="button";g.setAttribute("aria-label",T("Перетащить"));g.innerHTML='<svg width="12" height="18" viewBox="0 0 12 18" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="3" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="3" cy="15" r="1.6"/><circle cx="9" cy="15" r="1.6"/></svg>';g.onpointerdown=e=>startDrag(e,r);r.appendChild(g);
       r.appendChild(h("div","n"+(i<3?" m"+(i+1):""),String(i+1)));
-      const t=h("div","t",a.t);t.appendChild(h("div","muted",a.c+" · "+a.p+" баллов"));r.appendChild(t);
-      const qt=h("button","qt"+(sv.take[id]?" on":""),"В квартал");qt.type="button";qt.setAttribute("aria-pressed",!!sv.take[id]);qt.onclick=()=>{sv.take[id]=!sv.take[id];buzz();draw(true)};r.appendChild(qt);
+      const t=h("div","t",T(a.t));t.appendChild(h("div","muted",T(a.c)+" · "+a.p+" "+T("баллов")));r.appendChild(t);
+      const qt=h("button","qt"+(sv.take[id]?" on":""),T("В квартал"));qt.type="button";qt.setAttribute("aria-pressed",!!sv.take[id]);qt.onclick=()=>{sv.take[id]=!sv.take[id];buzz();draw(true)};r.appendChild(qt);
       const mv=(d)=>()=>{const x=sv.rank,k=i+d;[x[k],x[i]]=[x[i],x[k]];flashId=id;if(k<3&&i>=3){upId=id;buzz2()}else buzz();draw(true)};
-      const up=h("button","mv","↑");up.type="button";up.setAttribute("aria-label","Выше");up.disabled=i===0;up.onclick=mv(-1);
-      const dn=h("button","mv","↓");dn.type="button";dn.setAttribute("aria-label","Ниже");dn.disabled=i===sv.rank.length-1;dn.onclick=mv(1);
+      const up=h("button","mv","↑");up.type="button";up.setAttribute("aria-label",T("Выше"));up.disabled=i===0;up.onclick=mv(-1);
+      const dn=h("button","mv","↓");dn.type="button";dn.setAttribute("aria-label",T("Ниже"));dn.disabled=i===sv.rank.length-1;dn.onclick=mv(1);
       r.appendChild(up);r.appendChild(dn);list.appendChild(r)});
   } else if(s===OPEN){
     const c=h("div","card");
-    [["Как вам в целом Social Impact? Как вы находите нужное?","usecase"],["Что нравится?","like"],["Что не нравится?","dislike"],["Что хотели бы добавить?","add"],["Затычки: что мешает?","pain"]].forEach(([q,k])=>{c.appendChild(h("p","q",q));area(k,c)});
+    [["Как вам в целом Social Impact? Как вы находите нужное?","usecase"],["Что нравится?","like"],["Что не нравится?","dislike"],["Что хотели бы добавить?","add"],["Затычки: что мешает?","pain"]].forEach(([q,k])=>{c.appendChild(h("p","q",T(q)));area(k,c)});
     b.appendChild(c);
   } else if(s===LAST){
-    b.appendChild(h("h2","","Последний вопрос"));
+    b.appendChild(h("h2","",T("Последний вопрос")));
     const c=h("div","card");
-    const fr=h("div","rate-frame");fr.appendChild(h("span","lbl","Оцените от 1 до 5"));
-    fr.appendChild(h("p","q","Насколько легко вам сейчас найти подходящую активность и понять, сколько баллов вам осталось?"));
+    const fr=h("div","rate-frame");fr.appendChild(h("span","lbl",T("Оцените от 1 до 5")));
+    fr.appendChild(h("p","q",T("Насколько легко вам сейчас найти подходящую активность и понять, сколько баллов вам осталось?")));
     const sc=h("div","scale");[1,2,3,4,5].forEach(n=>{const x=h("button",sv.ease===n?"on":"",String(n));x.type="button";x.onclick=()=>{sv.ease=n;buzz();draw(true)};sc.appendChild(x)});
-    fr.appendChild(sc);const en=h("div","ends");en.appendChild(h("span","","1 — очень сложно"));en.appendChild(h("span","","5 — очень легко"));fr.appendChild(en);
+    fr.appendChild(sc);const en=h("div","ends");en.appendChild(h("span","",T("1 — очень сложно")));en.appendChild(h("span","",T("5 — очень легко")));fr.appendChild(en);
     c.appendChild(fr);
-    c.appendChild(h("p","q","Чего вам не хватает в модуле? (необязательно)"));area("note",c);
+    c.appendChild(h("p","q",T("Чего вам не хватает в модуле? (необязательно)")));area("note",c);
     b.appendChild(c);
   } else {
     const w=h("div","thanks");
     w.insertAdjacentHTML("beforeend",'<div class="ok"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>');
-    w.appendChild(h("h2","","Спасибо!"));w.appendChild(h("p","muted","Ответ сохранён."));
-    const x=h("button","btn","Пройти опрос заново");x.type="button";x.style.maxWidth="280px";x.onclick=()=>{reset();draw()};w.appendChild(x);b.appendChild(w);
+    w.appendChild(h("h2","",T("Спасибо!")));w.appendChild(h("p","muted",T("Ответ сохранён.")));
+    const x=h("button","btn",T("Пройти опрос заново"));x.type="button";x.style.maxWidth="280px";x.onclick=()=>{reset();draw()};w.appendChild(x);b.appendChild(w);
   }
 }
 function draw(keep){
@@ -231,23 +295,26 @@ function draw(keep){
   const box=h("div",keep?"":"step"+(dir==="back"?" back":""));render(box);m.appendChild(box);flashId=0;upId=0;if(sv.step<DONE)saveDraft();
   if(err)m.appendChild(h("div","err",err));
   $("back").style.display=sv.step===0?"none":"";
-  const nx=$("next");nx.textContent=sending?"Отправляем…":sv.step===0?"Начать":sv.step===LAST?"Отправить":"Далее";
+  const nx=$("next");nx.textContent=T(sending?"Отправляем…":sv.step===0?"Начать":sv.step===LAST?"Отправить":"Далее");
+  $("back").textContent=T("Назад");$("ttl").textContent=T("Опрос: новый Social Impact");document.documentElement.lang=lang==="kz"?"kk":"ru";document.title=T("Опрос: новый Social Impact");
+  document.querySelectorAll(".lng button").forEach(b=>{const on=b.dataset.l===lang;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
   nx.disabled=sending||!ok();
   window.scrollTo(0,keep?y:0);
 }
 function payload(){return {role:sv.role==="Другое"?"Другое: "+(sv.roleOther||"").trim():sv.role,kano:sv.kano,rank:sv.rank,take:Object.keys(sv.take).filter(k=>sv.take[k]).map(Number),
-  usecase:sv.usecase,like:sv.like,dislike:sv.dislike,add:sv.add,pain:sv.pain,ease:sv.ease,note:sv.note}}
+  usecase:sv.usecase,like:sv.like,dislike:sv.dislike,add:sv.add,pain:sv.pain,ease:sv.ease,note:sv.note,lang:lang}}
 $("next").onclick=()=>{
   if(!ok()||sending)return;
   if(sv.step===LAST){
     sending=true;err="";draw(true);
     const done=()=>{sending=false;sv.step=DONE;try{localStorage.removeItem(KEY)}catch(e){}draw()};
-    const fail=()=>{sending=false;err="Не удалось отправить. Проверьте интернет и нажмите «Отправить» ещё раз.";draw(true)};
+    const fail=()=>{sending=false;err=T("Не удалось отправить. Проверьте интернет и нажмите «Отправить» ещё раз.");draw(true)};
     if(window.google&&google.script&&google.script.run)google.script.run.withSuccessHandler(done).withFailureHandler(fail).submit(payload());
     else fetch(API,{method:"POST",credentials:"omit",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload())})
       .then(r=>r.json()).then(j=>j&&j.ok?done():fail()).catch(fail);
     return}
   sv.step++;err="";draw()};
+document.querySelectorAll(".lng button").forEach(b=>b.onclick=()=>{if(lang===b.dataset.l)return;lang=b.dataset.l;try{localStorage.setItem(LKEY,lang)}catch(e){}buzz();draw(true)});
 $("back").onclick=()=>{if(sv.step>0){sv.step--;err="";dir="back";draw();dir="fwd"}};
 function startDrag(e,row){
   e.preventDefault();const list=$("rklist");row.classList.add("drag");buzz();
