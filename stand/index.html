@@ -124,7 +124,7 @@ mark{background:#ffe5b3;color:inherit;border-radius:3px;padding:0 1px}
     <section class="card contrib">
       <b>Ваш вклад</b>
       <div class="bar"><i></i></div>
-      <div class="muted">Осталось <b style="color:var(--ink);font-size:inherit"><span id="left">31</span> из 125</b> баллов до рекомендуемого плана · демо-значения</div>
+      <div class="muted">Набрано <b style="color:var(--ink);font-size:inherit"><span id="left">94</span> из 125</b> баллов · осталось <b style="color:var(--ink);font-size:inherit">31</b> до рекомендуемого плана · демо-значения</div>
     </section>
 
     <section class="card rec">
@@ -244,7 +244,7 @@ $("pick").onclick=()=>{$("q").focus();$("pills").scrollIntoView({behavior:reduce
 // вклад: плавное заполнение и счётчик
 {const bar=document.querySelector(".contrib .bar i"),num=$("left");bar.style.width="0";bar.style.transition=reduce?"none":"width 1.2s cubic-bezier(.2,.8,.2,1)";
  requestAnimationFrame(()=>requestAnimationFrame(()=>{bar.style.width="75%"}));
- if(!reduce){const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1200),e=1-Math.pow(1-k,3);num.textContent=Math.round(125-(125-31)*e);if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}}
+ if(!reduce){const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1200),e=1-Math.pow(1-k,3);num.textContent=Math.round(94*e);if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}}
 // режим простоя стенда: через 60 с без действий — сброс и подсветка QR
 {let idle;const panel=document.querySelector(".panel");
  const wake=()=>{panel.classList.remove("attract");clearTimeout(idle);idle=setTimeout(()=>{if(openId)closeSheet();resetAll();const ru=document.querySelector('.lng button[data-l=ru]');if(ru)ru.click();window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});panel.classList.add("attract")},60000)};
@@ -257,7 +257,7 @@ render();
 const KZ={
 "Инструмент для участников IT-экосистемы: помогает организовать и отслеживать активности, направленные на развитие экосистемы, и получать баллы за участие в сообществе.":"IT-экожүйе қатысушыларына арналған құрал: экожүйені дамытуға бағытталған белсенділіктерді ұйымдастыруға және бақылауға, қауымдастыққа қатысқаны үшін балл алуға көмектеседі.",
 "Прогресс":"Прогресс","История активности":"Белсенділік тарихы","Рейтинг":"Рейтинг",
-"Ваш вклад":"Сіздің үлесіңіз","Осталось":"Қалды:","из 125":"/ 125",
+"Ваш вклад":"Сіздің үлесіңіз","Набрано":"Жиналды:","из 125":"/ 125","баллов · осталось":"балл · қалды","до рекомендуемого плана · демо-значения":"— ұсынылған жоспарға дейін · демо-мәндер",
 "баллов до рекомендуемого плана · демо-значения":"балл — ұсынылған жоспарға дейін · демо-мәндер",
 "Рекомендуем выполнить":"Орындауды ұсынамыз","Ближайшие по сроку и самые выгодные по баллам":"Мерзімі жақын және балл бойынша ең тиімділері",
 "Активности":"Белсенділіктер","Поиск по активностям":"Белсенділіктер бойынша іздеу","Сортировка":"Сұрыптау",
