@@ -290,7 +290,7 @@ const STEPS=[
  {show:()=>true,ok:()=>sv.clarity>0,render(b){blk(b,"Блок 2 · Новый интерфейс");const c=h("div","card");acard(c);
    const fr=scale(c);fr.appendChild(h("p","q",T("Насколько понятно, что нужно сделать, чтобы активность засчитали?")));scaleRow(fr,"clarity",1,5,"1 — совсем непонятно","5 — полностью понятно");
    if(sv.clarity>0&&sv.clarity<=3){qhead(c,"Чего не хватает в описании?","несколько ответов");multi(c,MISSING,"missing",0)}b.appendChild(c)}},
- {show:()=>true,ok:()=>sv.picks.length===3,render(b){blk(b,"Блок 2 · Новый интерфейс");const c=h("div","card");qhead(c,"Какие 3 активности ваша компания скорее всего выполнит в этом году?","выберите ровно 3");
+ {show:()=>false,ok:()=>sv.picks.length===3,render(b){blk(b,"Блок 2 · Новый интерфейс");const c=h("div","card");qhead(c,"Какие 3 активности ваша компания скорее всего выполнит в этом году?","выберите ровно 3");
    c.appendChild(h("span","stat"+(sv.picks.length===3?" done":""),T("Выбрано: ")+sv.picks.length+T(" из 3")));
    const o=h("div","agrid");ACTS.forEach(a=>{const on=sv.picks.includes(a.id),full=sv.picks.length>=3&&!on;const x=h("button","acc"+(on?" on":""));x.type="button";x.disabled=full;x.setAttribute("aria-pressed",on);
      const th=h("div","th");const im=document.createElement("img");im.src="assets/acts/a"+a.id+".jpg";im.alt="";th.appendChild(im);th.appendChild(h("span","ck",on?"✓":""));x.appendChild(th);
@@ -328,6 +328,7 @@ function render(b){
   w.appendChild(h("h2","",T("Спасибо!")));w.appendChild(h("p","muted",T("Ответ сохранён.")));
   const x=h("button","btn",T("Пройти опрос заново"));x.type="button";x.style.maxWidth="280px";x.onclick=()=>{reset();draw()};w.appendChild(x);b.appendChild(w)}
 function draw(keep){
+  if(sv.step<DONE&&!STEPS[sv.step].show()){const n=vis().find(i=>i>sv.step);sv.step=n===undefined?vis().at(-1):n}
   const m=$("main"),y=window.scrollY;m.textContent="";
   const v=vis(),pos=sv.step>=DONE?v.length:Math.max(0,v.indexOf(sv.step));
   $("prog").style.width=Math.round(pos/v.length*100)+"%";
