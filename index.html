@@ -135,6 +135,10 @@ input.other:focus,textarea:focus{outline:none;border-color:var(--g);box-shadow:0
 .stat.done{background:var(--g50);color:var(--g6);border-color:var(--g)}
 .q.sm{font-size:14px;margin-top:14px}
 .rk .qt:disabled{opacity:.35;cursor:not-allowed}
+.opts.acts .opt{align-items:flex-start}
+.opts.acts .mk{margin-top:2px}
+.opt .tm{color:var(--mut);white-space:nowrap}
+.card .stat{margin:0 0 10px}
 .rk .qt.on::before{content:"★ "}
 </style>
 </head>
@@ -188,7 +192,7 @@ const KZ={
 "Какие 3 активности ваша компания скорее всего выполнит в этом году?":"Компанияңыз биыл қай 3 белсенділікті орындауы ықтимал?",
 "Отметьте ровно 3. Порядок можно менять стрелками: сверху — самые вероятные.":"Дәл 3-ін белгілеңіз. Ретін көрсеткілермен өзгертуге болады: жоғарыда — ең ықтималдары.",
 "Выбрано: ":"Таңдалды: "," из 3":" / 3","Ваш выбор":"Сіздің таңдауыңыз","Остальные":"Қалғандары","Выбрать":"Таңдау","Выбрано":"Таңдалды",
-"Перетащить":"Сүйреп жылжыту","Выше":"Жоғары","Ниже":"Төмен","~1 час":"~1 сағат",
+"С чего бы вы начали?":"Неден бастар едіңіз?","Расставьте активности от самой приоритетной (1) к наименее важной стрелками.":"Белсенділіктерді ең басымынан (1) ең аз маңыздысына дейін көрсеткілермен орналастырыңыз.","Ваш топ-3":"Сіздің топ-3","Перетащить":"Сүйреп жылжыту","Выше":"Жоғары","Ниже":"Төмен","~1 час":"~1 сағат",
 "Сдайте отчетность своевременно":"Есептілікті уақтылы тапсырыңыз","Заполните профиль компании":"Компания профилін толтырыңыз",
 "Опубликуйте собственное ИИ-решение на витрине AlemPlus":"AlemPlus витринасында өз ЖИ-шешіміңізді жариялаңыз",
 "Станьте участником со стендом на Digital Bridge":"Digital Bridge-ге стендпен қатысушы болыңыз","Приобретите билеты на Digital Bridge":"Digital Bridge-ге билет сатып алыңыз",
@@ -212,13 +216,14 @@ const KZ={
 const LKEY="si_survey_lang",KEY="si_survey_v2_draft";
 let lang=(()=>{try{const q=new URLSearchParams(location.search).get("lang");if(q==="kz"||q==="kk")return "kz";if(q==="ru")return "ru";const v=localStorage.getItem(LKEY);if(v==="kz"||v==="ru")return v}catch(e){}return "ru"})();
 const T=x=>lang==="kz"&&KZ[x]!=null?KZ[x]:x;
-let sv,sending=false,err="",dir="fwd",flashId=0;
-function fresh(){return {step:0,role:"",roleOther:"",league:"",involve:"",bar:"",clarity:0,missing:[],picks:[],rank:ACTS.map(a=>a.id),nps:-1,helps:0,diffs:[],diffOther:"",useful:[],usefulOther:""}}
+let sv,sending=false,err="",dir="fwd",flashId=0,upId=0;
+function fresh(){return {step:0,role:"",roleOther:"",league:"",involve:"",bar:"",clarity:0,missing:[],picks:[],rank:ACTS.map(a=>a.id),ranked:false,nps:-1,helps:0,diffs:[],diffOther:"",useful:[],usefulOther:""}}
 function reset(clear){sv=fresh();err="";if(clear!==false)try{localStorage.removeItem(KEY)}catch(e){}}
 reset(false);
 try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d&&typeof d.step==="number"&&Array.isArray(d.rank)&&d.rank.length===ACTS.length)sv=Object.assign(fresh(),d)}catch(e){}
 function saveDraft(){try{localStorage.setItem(KEY,JSON.stringify(sv))}catch(e){}}
 function buzz(){try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}}
+function buzz2(){try{navigator.vibrate&&navigator.vibrate([10,40,20])}catch(e){}}
 const $=id=>document.getElementById(id);
 function h(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 const byId=id=>ACTS.find(a=>a.id===id);
@@ -251,21 +256,24 @@ const STEPS=[
  {show:()=>true,ok:()=>sv.clarity>0,render(b){blk(b,"Блок 2 · Новый интерфейс");const c=h("div","card");shot(c,"assets/q22.jpg","Карточка активности в новом интерфейсе");
    const fr=scale(c);fr.appendChild(h("p","q",T("Насколько понятно, что нужно сделать, чтобы активность засчитали?")));scaleRow(fr,"clarity",1,5,"1 — совсем непонятно","5 — полностью понятно");
    if(sv.clarity>0&&sv.clarity<=3){qhead(c,"Чего не хватает в описании?","несколько ответов");multi(c,MISSING,"missing",0)}b.appendChild(c)}},
- {show:()=>true,ok:()=>sv.picks.length===3,render(b){blk(b,"Блок 2 · Новый интерфейс");
-   b.appendChild(h("h2","",T("Какие 3 активности ваша компания скорее всего выполнит в этом году?")));
-   b.appendChild(h("p","muted",T("Отметьте ровно 3. Порядок можно менять стрелками: сверху — самые вероятные.")));
-   b.appendChild(h("span","stat"+(sv.picks.length===3?" done":""),T("Выбрано: ")+sv.picks.length+T(" из 3")));
+ {show:()=>true,ok:()=>sv.picks.length===3,render(b){blk(b,"Блок 2 · Новый интерфейс");const c=h("div","card");qhead(c,"Какие 3 активности ваша компания скорее всего выполнит в этом году?","выберите ровно 3");
+   c.appendChild(h("span","stat"+(sv.picks.length===3?" done":""),T("Выбрано: ")+sv.picks.length+T(" из 3")));
+   const o=h("div","opts acts");ACTS.forEach(a=>{const on=sv.picks.includes(a.id),full=sv.picks.length>=3&&!on;const x=h("button","opt chk"+(on?" on":""));x.type="button";x.disabled=full;x.setAttribute("aria-pressed",on);x.appendChild(h("span","mk"));
+     const s=h("span","ot");s.appendChild(document.createTextNode(T(a.t)+" · "));s.appendChild(h("span","tm",T(a.time)));x.appendChild(s);
+     x.onclick=()=>{sv.picks=on?sv.picks.filter(z=>z!==a.id):sv.picks.concat([a.id]);if(!sv.ranked)sv.rank=sv.picks.concat(ACTS.map(z=>z.id).filter(z=>!sv.picks.includes(z)));buzz();draw(true)};o.appendChild(x)});
+   c.appendChild(o);b.appendChild(c)}},
+ {show:()=>true,ok:()=>true,render(b){blk(b,"Блок 2 · Новый интерфейс");
+   b.appendChild(h("h2","",T("С чего бы вы начали?")));
+   b.appendChild(h("p","muted",T("Расставьте активности от самой приоритетной (1) к наименее важной стрелками.")));
    const list=h("div");list.id="rklist";b.appendChild(list);
-   const order=sv.rank;const np=sv.picks.length;
-   order.forEach((id,i)=>{if(i===0&&np)list.appendChild(h("div","zone gold",T("Ваш выбор")));if(i===np)list.appendChild(h("div","zone",T("Остальные")));
-     const a=byId(id),picked=sv.picks.includes(id),r=h("div","rk"+(picked?" top":"")+(flashId===id?" flash":""));r.dataset.id=id;
+   sv.rank.forEach((id,i)=>{if(i===0)list.appendChild(h("div","zone gold",T("Ваш топ-3")));if(i===3)list.appendChild(h("div","zone",T("Остальные")));
+     const a=byId(id),r=h("div","rk"+(i<3?" top":"")+(flashId===id?(i<3&&upId===id?" up":" flash"):""));r.dataset.id=id;
      const g=h("button","grip");g.type="button";g.setAttribute("aria-label",T("Перетащить"));g.innerHTML='<svg width="12" height="18" viewBox="0 0 12 18" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="3" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="3" cy="15" r="1.6"/><circle cx="9" cy="15" r="1.6"/></svg>';g.onpointerdown=e=>startDrag(e,r);r.appendChild(g);
-     r.appendChild(h("div","n"+(picked?" m"+(sv.picks.indexOf(id)+1):""),String(i+1)));
+     r.appendChild(h("div","n"+(i<3?" m"+(i+1):""),String(i+1)));
      const t=h("div","t",T(a.t));t.appendChild(h("div","muted",T(a.time)));r.appendChild(t);
-     const full=np>=3&&!picked;const qt=h("button","qt"+(picked?" on":""),T(picked?"Выбрано":"Выбрать"));qt.type="button";qt.disabled=full;qt.setAttribute("aria-pressed",picked);qt.onclick=()=>togglePick(id);r.appendChild(qt);
-     const mv=d=>()=>{const x=sv.rank,k=i+d;if((k<np)!==(i<np))return;[x[k],x[i]]=[x[i],x[k]];syncPicks();flashId=id;buzz();draw(true)};
-     const up=h("button","mv","↑");up.type="button";up.setAttribute("aria-label",T("Выше"));up.disabled=i===0||i===np;up.onclick=mv(-1);
-     const dn=h("button","mv","↓");dn.type="button";dn.setAttribute("aria-label",T("Ниже"));dn.disabled=i===order.length-1||i===np-1;dn.onclick=mv(1);
+     const mv=d=>()=>{const x=sv.rank,k=i+d;[x[k],x[i]]=[x[i],x[k]];sv.ranked=true;flashId=id;if(k<3&&i>=3){upId=id;buzz2()}else buzz();draw(true)};
+     const up=h("button","mv","↑");up.type="button";up.setAttribute("aria-label",T("Выше"));up.disabled=i===0;up.onclick=mv(-1);
+     const dn=h("button","mv","↓");dn.type="button";dn.setAttribute("aria-label",T("Ниже"));dn.disabled=i===sv.rank.length-1;dn.onclick=mv(1);
      r.appendChild(up);r.appendChild(dn);list.appendChild(r)})}},
  {show:()=>true,ok:()=>sv.helps>0&&(!eligible()||sv.nps>=0),render(b){blk(b,"Блок 3 · Ваше мнение");const c=h("div","card");
    if(eligible()){const fr=scale(c,null,0,10);fr.appendChild(h("p","q",T("Насколько вероятно, что вы порекомендуете Social Impact коллегам из другой компании-резидента?")));scaleRow(fr,"nps",0,10,"0 — точно нет","10 — точно да")}
@@ -273,10 +281,6 @@ const STEPS=[
  {show:()=>eligible(),ok:()=>sv.diffs.length>0&&(!sv.diffs.includes("Другое")||len(sv.diffOther)>=2),render(b){blk(b,"Блок 3 · Ваше мнение");const c=h("div","card");qhead(c,"С какими трудностями вы сталкиваетесь?","до 3 ответов");multi(c,DIFFS,"diffs",3,"Трудностей нет");if(sv.diffs.includes("Другое"))other(c,"diffOther","diffOther",true);b.appendChild(c)}},
  {show:()=>true,ok:()=>true,render(b){blk(b,"Блок 3 · Ваше мнение");const c=h("div","card");qhead(c,"Что сделало бы модуль полезнее для вас?","до 2 ответов");multi(c,USEFUL,"useful",2);c.appendChild(h("p","q sm",T("Свой вариант (необязательно)")));other(c,"usefulOther","usefulOther",false);b.appendChild(c)}}
 ];
-function togglePick(id){let p=sv.picks.slice();if(p.includes(id))p=p.filter(z=>z!==id);else if(p.length<3)p.push(id);else return;
-  const rest=sv.rank.filter(z=>!p.includes(z));const ordered=sv.rank.filter(z=>p.includes(z));const keep=ordered.filter(z=>sv.picks.includes(z));const added=p.filter(z=>!sv.picks.includes(z));
-  sv.picks=keep.concat(added);sv.rank=sv.picks.concat(rest);flashId=id;buzz();draw(true)}
-function syncPicks(){sv.picks=sv.rank.slice(0,sv.picks.length)}
 const vis=()=>STEPS.map((s,i)=>i).filter(i=>STEPS[i].show());
 const DONE=STEPS.length;
 function ok(){return sv.step>=DONE||STEPS[sv.step].ok()}
@@ -292,7 +296,7 @@ function draw(keep){
   const v=vis(),pos=sv.step>=DONE?v.length:Math.max(0,v.indexOf(sv.step));
   $("prog").style.width=Math.round(pos/v.length*100)+"%";
   $("foot").style.display=sv.step>=DONE?"none":"";
-  const box=h("div",keep?"":"step"+(dir==="back"?" back":""));render(box);m.appendChild(box);flashId=0;if(sv.step<DONE)saveDraft();
+  const box=h("div",keep?"":"step"+(dir==="back"?" back":""));render(box);m.appendChild(box);flashId=0;upId=0;if(sv.step<DONE)saveDraft();
   if(err)m.appendChild(h("div","err",err));
   $("back").style.display=sv.step===0||sv.step>=DONE?"none":"";
   const nx=$("next");nx.textContent=T(sending?"Отправляем…":sv.step===0?"Начать":isLast()?"Отправить":"Далее");nx.disabled=sending||!ok();
@@ -317,14 +321,11 @@ function startDrag(e,row){
     if(ev.clientY<90)window.scrollBy(0,-12);else if(ev.clientY>window.innerHeight-110)window.scrollBy(0,12);
     const rows=[...list.querySelectorAll(".rk")].filter(x=>x!==row);
     let before=null;for(const x of rows){const rc=x.getBoundingClientRect();if(ev.clientY<rc.top+rc.height/2){before=x;break}}
-    if(before!==row&&before!==row.nextElementSibling){if(before)list.insertBefore(row,before);else list.appendChild(row);buzz()}};
+    if(before!==row&&before!==row.nextElementSibling){if(before)list.insertBefore(row,before);else list.appendChild(row);buzz()}
+    [...list.querySelectorAll(".rk")].forEach((x,k)=>{const n=x.querySelector(".n");if(n)n.textContent=k+1})};
   const up=ev=>{if(ev.pointerId!==pid)return;window.removeEventListener("pointermove",move);window.removeEventListener("pointerup",up);window.removeEventListener("pointercancel",up);
-    const ord=[...list.querySelectorAll(".rk")].map(x=>Number(x.dataset.id));const id=Number(row.dataset.id),np=sv.picks.length;
-    const picked=ord.filter(z=>sv.picks.includes(z)),rest=ord.filter(z=>!sv.picks.includes(z));
-    if(ord.indexOf(id)<np&&!sv.picks.includes(id)&&np<3){sv.picks=picked.concat([id]);sv.rank=sv.picks.concat(rest.filter(z=>z!==id))}
-    else if(ord.indexOf(id)>=np&&sv.picks.includes(id)){sv.picks=picked.filter(z=>z!==id);sv.rank=sv.picks.concat(rest.slice(0,0),ord.filter(z=>!sv.picks.includes(z)))}
-    else{sv.picks=picked;sv.rank=picked.concat(rest)}
-    flashId=id;draw(true)};
+    const old=sv.rank.indexOf(Number(row.dataset.id));sv.rank=[...list.querySelectorAll(".rk")].map(x=>Number(x.dataset.id));sv.ranked=true;flashId=Number(row.dataset.id);
+    const ni=sv.rank.indexOf(flashId);if(ni<3&&old>=3){upId=flashId;buzz2()}draw(true)};
   window.addEventListener("pointermove",move);window.addEventListener("pointerup",up);window.addEventListener("pointercancel",up)}
 draw();
 }
