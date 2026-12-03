@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social Impact</title>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: продуктовый экран Astana Hub
+   IDEA: модуль в кабинете Astana Hub + стенд-панель с QR
+   PICTURE: сам прототип; справа крупный QR на тёмной панели
+   COLOUR and TYPE: токены astanahub.com — #f9f9f9, #1c1c1c, #2c9d62; Golos Text
+   LAYOUT: шапка, прототип слева, липкая QR-панель справа; на телефоне QR сверху */
+:root{--bg:#f9f9f9;--card:#fff;--ink:#1c1c1c;--ink2:#3b3b3b;--mut:#777;--line:#e3e3e3;--soft:#f4f4f4;
+--g:#2c9d62;--g6:#1d7e4e;--g50:#effaf3;--red:#ff2b54;--r:16px;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font:15px/1.5 "Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink2);overflow-x:clip}
+button{font:inherit;cursor:pointer;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.top{background:#1c1c1c;height:8px}
+.nav{background:#fff;border-bottom:1px solid var(--line)}
+.nav .in{max-width:1360px;margin:0 auto;padding:0 20px;height:64px;display:flex;align-items:center;gap:12px}
+.logo{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle,#1c1c1c 0 26%,#fff 28% 36%,#1c1c1c 38% 50%,#b6b6b6 52% 64%,#e3e3e3 66% 100%);flex:none}
+.nav b{font-size:17px;color:var(--ink);font-weight:700}
+.wrap{max-width:1360px;margin:0 auto;padding:24px 20px 60px;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:24px;align-items:start}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,1fr)}.side{order:-1}}
+.crumb{color:var(--mut);font-size:14px;margin-bottom:8px}
+h1{font-size:clamp(30px,4vw,42px);line-height:1.05;color:var(--ink);margin:0 0 8px;font-weight:800;letter-spacing:-.01em}
+.sub{color:var(--mut);margin:0 0 18px;max-width:640px;font-size:16px}
+.tabs{display:flex;gap:6px;background:var(--soft);border-radius:12px;padding:4px;width:max-content;max-width:100%;overflow-x:auto;margin-bottom:18px}
+.tabs span{padding:8px 14px;border-radius:9px;color:var(--mut);font-weight:600;white-space:nowrap}
+.tabs .on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.contrib b{font-size:18px;color:var(--ink)}
+.bar{height:12px;border-radius:99px;background:#e3e3e3;margin:12px 0 8px;overflow:hidden}
+.bar i{display:block;height:100%;width:75%;background:var(--g);border-radius:99px}
+.muted{color:var(--mut);font-size:14px}
+.rec{background:var(--g50);border-color:#b4e6c5;margin-top:16px}
+.rec h3{margin:0 0 2px;font-size:18px;color:var(--ink)}
+h2.h{margin:30px 0 12px;font-size:22px;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:14px}
+.act{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.act:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(28,28,28,.08)}
+@media(prefers-reduced-motion:reduce){.act{transition:none}.act:hover{transform:none}}
+.thumb{height:88px;position:relative}
+.act .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px;flex:1}
+.act h4{margin:0;font-size:15px;font-weight:600;line-height:1.3;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--ink2);white-space:nowrap}
+.chip.pts{background:var(--g50);color:var(--g6)}
+.chip.dl{background:#ffd5dd;color:#9a1a32}
+.chip.hard{background:#fff2d9;color:#74561a}
+.heart{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:16px;line-height:1;color:#b6b6b6}
+.heart.on{color:var(--red)}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{border:1px solid var(--line);background:#fff;border-radius:10px;padding:0 14px;height:38px;font-weight:500;color:var(--ink2)}
+.pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.tools input{border:1px solid var(--line);border-radius:12px;padding:0 14px;height:44px;font:inherit;font-size:16px;background:#fff}
+.tools select{border:1px solid var(--line);border-radius:12px;height:44px;padding:0 10px;font:inherit;background:#fff}
+.empty{padding:30px;text-align:center;color:var(--mut);grid-column:1/-1}
+.cta{margin-top:30px;text-align:center;padding:30px 16px;background:#1c1c1c;border:0;color:#fff}
+.cta h3{margin:0 0 14px;font-size:22px;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;background:var(--g);color:#fff;font-weight:600;padding:0 20px;height:46px;text-decoration:none}
+.btn.sec{background:transparent;color:#fff;border:1.5px solid #585858}
+.side .panel{position:sticky;top:20px;background:#1c1c1c;color:#fff;border-radius:20px;padding:26px 24px}
+.panel .tag{display:inline-block;background:var(--g);color:#fff;border-radius:99px;font-size:12px;font-weight:700;padding:4px 10px}
+.panel h3{font-size:28px;line-height:1.1;margin:14px 0 8px;font-weight:800;text-wrap:balance}
+.panel .muted{color:#b6b6b6}
+.qr{background:#fff;border-radius:18px;padding:14px;margin:20px auto 12px;width:min(320px,100%);aspect-ratio:1}
+.qr svg{display:block;width:100%;height:100%}
+.urlline{font-size:11.5px;color:#979797;word-break:break-all;text-align:center}
+.pbtns{display:grid;gap:8px;margin-top:16px}
+.pill .ct{display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;border-radius:99px;background:var(--soft);color:var(--mut);font-size:12px;font-weight:700}
+.pill.on .ct{background:#3b3b3b;color:#fff}
+#savedN.bump{animation:bump .35s ease}@keyframes bump{50%{transform:scale(1.5)}}
+mark{background:#ffe5b3;color:inherit;border-radius:3px;padding:0 1px}
+.act{cursor:pointer}
+.heart.on{animation:beat .35s ease}@keyframes beat{50%{transform:scale(1.25)}}
+.chip.dl::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#ff2b54;margin-right:6px;vertical-align:1px;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.kbd{font:600 12px/1 "Golos Text",sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:3px 6px;color:var(--mut);background:#fff}
+.search{position:relative;flex:1;min-width:180px;display:flex}.search input{width:100%;padding-right:44px}.search .kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%)}
+.search input:not(:placeholder-shown)+.kbd{display:none}
+.empty .btn{margin-top:12px}
+.sheet{position:fixed;inset:0;background:rgba(28,28,28,.5);display:flex;justify-content:flex-end;z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
+.sheet.open{opacity:1;pointer-events:auto}
+.sheet .pnl{width:min(440px,100%);height:100%;background:#fff;transform:translateX(30px);transition:transform .25s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.sheet.open .pnl{transform:none}
+.sheet .hero{height:160px;position:relative}
+.sheet .x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:20px}
+.sheet .in{padding:22px;display:flex;flex-direction:column;gap:14px}
+.sheet h3{margin:0;font-size:24px;line-height:1.2;color:var(--ink)}
+.sheet dl{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;margin:0}.sheet dt{color:var(--mut)}.sheet dd{margin:0;font-weight:600;color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#1c1c1c;color:#fff;border-radius:12px;padding:10px 10px 10px 16px;display:flex;gap:12px;align-items:center;opacity:0;pointer-events:none;transition:.2s;z-index:30;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{border:0;background:#2b2b2b;color:#82d3a4;border-radius:8px;padding:6px 10px;font-weight:600}
+.qr{position:relative}
+.qr::after{content:"";position:absolute;inset:-6px;border-radius:22px;border:2px solid var(--g);opacity:0;animation:ring 2.4s ease-out infinite}
+@keyframes ring{0%{opacity:.8;transform:scale(.97)}100%{opacity:0;transform:scale(1.06)}}
+.panel.attract .qr::after{animation-duration:1.2s}
+.panel.attract{box-shadow:0 0 0 4px rgba(44,157,98,.35)}
+@media(prefers-reduced-motion:reduce){.qr::after,.chip.dl::before,.heart.on,#savedN.bump{animation:none}.sheet,.sheet .pnl,.toast{transition:none}}
+.phead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lng{display:flex;background:#2b2b2b;border-radius:99px;padding:3px;flex:none}
+.lng button{border:0;background:none;color:#b6b6b6;font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;min-height:32px}
+.lng button.on{background:#fff;color:#1c1c1c}
+.lbar{max-width:1360px;margin:0 auto;padding:14px 20px 0;display:flex;justify-content:flex-end}
+.lbar+.wrap{padding-top:10px}
+</style>
+</head>
+<body>
+<div class="top"></div>
+<div class="lbar"><div class="lng" role="group" aria-label="Язык / Тіл"><button type="button" data-l="ru">Рус</button><button type="button" data-l="kz">Қаз</button></div></div>
+
+<div class="wrap">
+  <main>
+    <div class="crumb">← Модуль · Прототип to-be для кастдева</div>
+    <h1>Social Impact</h1>
+    <p class="sub">Инструмент для участников IT-экосистемы: помогает организовать и отслеживать активности, направленные на развитие экосистемы, и получать баллы за участие в сообществе.</p>
+    <div class="tabs"><span class="on">Прогресс</span><span>История активности</span><span>Рейтинг</span></div>
+
+    <section class="card contrib">
+      <b>Ваш вклад</b>
+      <div class="bar"><i></i></div>
+      <div class="muted">Осталось <b style="color:var(--ink);font-size:inherit"><span id="left">31</span> из 125</b> баллов до рекомендуемого плана · демо-значения</div>
+    </section>
+
+    <section class="card rec">
+      <h3>Рекомендуем выполнить</h3>
+      <div class="muted">Ближайшие по сроку и самые выгодные по баллам</div>
+      <div class="grid" id="rec"></div>
+    </section>
+
+    <h2 class="h">Активности</h2>
+    <div class="pills" id="pills"></div>
+    <div class="tools">
+      <div class="search"><input id="q" type="search" placeholder="Поиск по активностям" aria-label="Поиск по активностям"><span class="kbd" aria-hidden="true">/</span></div>
+      <select id="sort" aria-label="Сортировка"><option value="rel">По релевантности</option><option value="pts">По баллам</option><option value="dl">По сроку</option></select>
+      <button class="pill" id="savedBtn" type="button">Сохранённые <span id="savedN">0</span></button>
+    </div>
+    <div class="grid" id="grid"></div>
+
+    <section class="card cta">
+      <h3>Когда мы вместе — движется вся экосистема</h3>
+      <button class="btn" id="pick" type="button">Выбрать активность</button>
+    </section>
+  </main>
+
+  <aside class="side">
+    <div class="panel">
+      <span class="tag">Кастдев-стенд</span>
+      <h3>Оцените новый модуль</h3>
+      <div class="muted">Наведите камеру телефона на QR-код: на телефоне откроется окно опроса (5–7 минут).</div>
+      <div class="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges" role="img" aria-label="QR-код на опрос"><rect width="33" height="33" fill="#fff"/><path d="M2,2h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM5,2h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1zM8,2h1v1h-1zM11,2h1v1h-1zM12,2h1v1h-1zM13,2h1v1h-1zM17,2h1v1h-1zM18,2h1v1h-1zM19,2h1v1h-1zM20,2h1v1h-1zM21,2h1v1h-1zM22,2h1v1h-1zM24,2h1v1h-1zM25,2h1v1h-1zM26,2h1v1h-1zM27,2h1v1h-1zM28,2h1v1h-1zM29,2h1v1h-1zM30,2h1v1h-1zM2,3h1v1h-1zM8,3h1v1h-1zM11,3h1v1h-1zM12,3h1v1h-1zM13,3h1v1h-1zM14,3h1v1h-1zM20,3h1v1h-1zM24,3h1v1h-1zM30,3h1v1h-1zM2,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM8,4h1v1h-1zM10,4h1v1h-1zM11,4h1v1h-1zM12,4h1v1h-1zM14,4h1v1h-1zM16,4h1v1h-1zM18,4h1v1h-1zM21,4h1v1h-1zM22,4h1v1h-1zM24,4h1v1h-1zM26,4h1v1h-1zM27,4h1v1h-1zM28,4h1v1h-1zM30,4h1v1h-1zM2,5h1v1h-1zM4,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM8,5h1v1h-1zM10,5h1v1h-1zM11,5h1v1h-1zM12,5h1v1h-1zM13,5h1v1h-1zM14,5h1v1h-1zM19,5h1v1h-1zM21,5h1v1h-1zM24,5h1v1h-1zM26,5h1v1h-1zM27,5h1v1h-1zM28,5h1v1h-1zM30,5h1v1h-1zM2,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM8,6h1v1h-1zM10,6h1v1h-1zM11,6h1v1h-1zM13,6h1v1h-1zM14,6h1v1h-1zM15,6h1v1h-1zM16,6h1v1h-1zM17,6h1v1h-1zM19,6h1v1h-1zM20,6h1v1h-1zM21,6h1v1h-1zM24,6h1v1h-1zM26,6h1v1h-1zM27,6h1v1h-1zM28,6h1v1h-1zM30,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM10,7h1v1h-1zM14,7h1v1h-1zM15,7h1v1h-1zM16,7h1v1h-1zM17,7h1v1h-1zM18,7h1v1h-1zM19,7h1v1h-1zM24,7h1v1h-1zM30,7h1v1h-1zM2,8h1v1h-1zM3,8h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h1v1h-1zM25,8h1v1h-1zM26,8h1v1h-1zM27,8h1v1h-1zM28,8h1v1h-1zM29,8h1v1h-1zM30,8h1v1h-1zM10,9h1v1h-1zM12,9h1v1h-1zM14,9h1v1h-1zM15,9h1v1h-1zM18,9h1v1h-1zM21,9h1v1h-1zM2,10h1v1h-1zM4,10h1v1h-1zM5,10h1v1h-1zM6,10h1v1h-1zM7,10h1v1h-1zM8,10h1v1h-1zM12,10h1v1h-1zM14,10h1v1h-1zM16,10h1v1h-1zM19,10h1v1h-1zM20,10h1v1h-1zM24,10h1v1h-1zM25,10h1v1h-1zM26,10h1v1h-1zM27,10h1v1h-1zM28,10h1v1h-1zM3,11h1v1h-1zM5,11h1v1h-1zM10,11h1v1h-1zM12,11h1v1h-1zM13,11h1v1h-1zM19,11h1v1h-1zM20,11h1v1h-1zM21,11h1v1h-1zM22,11h1v1h-1zM23,11h1v1h-1zM24,11h1v1h-1zM25,11h1v1h-1zM26,11h1v1h-1zM30,11h1v1h-1zM2,12h1v1h-1zM4,12h1v1h-1zM6,12h1v1h-1zM8,12h1v1h-1zM9,12h1v1h-1zM11,12h1v1h-1zM12,12h1v1h-1zM14,12h1v1h-1zM17,12h1v1h-1zM18,12h1v1h-1zM19,12h1v1h-1zM22,12h1v1h-1zM24,12h1v1h-1zM2,13h1v1h-1zM7,13h1v1h-1zM9,13h1v1h-1zM11,13h1v1h-1zM14,13h1v1h-1zM16,13h1v1h-1zM17,13h1v1h-1zM22,13h1v1h-1zM23,13h1v1h-1zM26,13h1v1h-1zM27,13h1v1h-1zM29,13h1v1h-1zM2,14h1v1h-1zM5,14h1v1h-1zM8,14h1v1h-1zM9,14h1v1h-1zM10,14h1v1h-1zM12,14h1v1h-1zM13,14h1v1h-1zM14,14h1v1h-1zM18,14h1v1h-1zM19,14h1v1h-1zM22,14h1v1h-1zM25,14h1v1h-1zM27,14h1v1h-1zM28,14h1v1h-1zM3,15h1v1h-1zM4,15h1v1h-1zM5,15h1v1h-1zM6,15h1v1h-1zM7,15h1v1h-1zM11,15h1v1h-1zM12,15h1v1h-1zM14,15h1v1h-1zM15,15h1v1h-1zM16,15h1v1h-1zM18,15h1v1h-1zM21,15h1v1h-1zM22,15h1v1h-1zM24,15h1v1h-1zM25,15h1v1h-1zM26,15h1v1h-1zM30,15h1v1h-1zM3,16h1v1h-1zM4,16h1v1h-1zM5,16h1v1h-1zM7,16h1v1h-1zM8,16h1v1h-1zM10,16h1v1h-1zM13,16h1v1h-1zM14,16h1v1h-1zM15,16h1v1h-1zM16,16h1v1h-1zM17,16h1v1h-1zM18,16h1v1h-1zM19,16h1v1h-1zM20,16h1v1h-1zM23,16h1v1h-1zM24,16h1v1h-1zM25,16h1v1h-1zM26,16h1v1h-1zM27,16h1v1h-1zM28,16h1v1h-1zM2,17h1v1h-1zM4,17h1v1h-1zM5,17h1v1h-1zM7,17h1v1h-1zM9,17h1v1h-1zM11,17h1v1h-1zM13,17h1v1h-1zM15,17h1v1h-1zM17,17h1v1h-1zM18,17h1v1h-1zM25,17h1v1h-1zM26,17h1v1h-1zM29,17h1v1h-1zM3,18h1v1h-1zM4,18h1v1h-1zM7,18h1v1h-1zM8,18h1v1h-1zM10,18h1v1h-1zM11,18h1v1h-1zM12,18h1v1h-1zM16,18h1v1h-1zM17,18h1v1h-1zM19,18h1v1h-1zM21,18h1v1h-1zM23,18h1v1h-1zM25,18h1v1h-1zM27,18h1v1h-1zM28,18h1v1h-1zM2,19h1v1h-1zM6,19h1v1h-1zM7,19h1v1h-1zM9,19h1v1h-1zM12,19h1v1h-1zM14,19h1v1h-1zM18,19h1v1h-1zM19,19h1v1h-1zM20,19h1v1h-1zM21,19h1v1h-1zM22,19h1v1h-1zM23,19h1v1h-1zM24,19h1v1h-1zM25,19h1v1h-1zM26,19h1v1h-1zM28,19h1v1h-1zM30,19h1v1h-1zM2,20h1v1h-1zM4,20h1v1h-1zM6,20h1v1h-1zM8,20h1v1h-1zM12,20h1v1h-1zM13,20h1v1h-1zM17,20h1v1h-1zM20,20h1v1h-1zM24,20h1v1h-1zM28,20h1v1h-1zM2,21h1v1h-1zM5,21h1v1h-1zM6,21h1v1h-1zM7,21h1v1h-1zM10,21h1v1h-1zM13,21h1v1h-1zM14,21h1v1h-1zM16,21h1v1h-1zM18,21h1v1h-1zM22,21h1v1h-1zM23,21h1v1h-1zM24,21h1v1h-1zM25,21h1v1h-1zM29,21h1v1h-1zM2,22h1v1h-1zM4,22h1v1h-1zM6,22h1v1h-1zM7,22h1v1h-1zM8,22h1v1h-1zM10,22h1v1h-1zM11,22h1v1h-1zM12,22h1v1h-1zM13,22h1v1h-1zM17,22h1v1h-1zM18,22h1v1h-1zM19,22h1v1h-1zM20,22h1v1h-1zM22,22h1v1h-1zM23,22h1v1h-1zM24,22h1v1h-1zM25,22h1v1h-1zM26,22h1v1h-1zM28,22h1v1h-1zM29,22h1v1h-1zM30,22h1v1h-1zM10,23h1v1h-1zM15,23h1v1h-1zM16,23h1v1h-1zM18,23h1v1h-1zM19,23h1v1h-1zM20,23h1v1h-1zM21,23h1v1h-1zM22,23h1v1h-1zM26,23h1v1h-1zM27,23h1v1h-1zM28,23h1v1h-1zM29,23h1v1h-1zM30,23h1v1h-1zM2,24h1v1h-1zM3,24h1v1h-1zM4,24h1v1h-1zM5,24h1v1h-1zM6,24h1v1h-1zM7,24h1v1h-1zM8,24h1v1h-1zM12,24h1v1h-1zM14,24h1v1h-1zM15,24h1v1h-1zM16,24h1v1h-1zM17,24h1v1h-1zM21,24h1v1h-1zM22,24h1v1h-1zM24,24h1v1h-1zM26,24h1v1h-1zM27,24h1v1h-1zM28,24h1v1h-1zM2,25h1v1h-1zM8,25h1v1h-1zM10,25h1v1h-1zM11,25h1v1h-1zM13,25h1v1h-1zM14,25h1v1h-1zM15,25h1v1h-1zM21,25h1v1h-1zM22,25h1v1h-1zM26,25h1v1h-1zM30,25h1v1h-1zM2,26h1v1h-1zM4,26h1v1h-1zM5,26h1v1h-1zM6,26h1v1h-1zM8,26h1v1h-1zM10,26h1v1h-1zM11,26h1v1h-1zM14,26h1v1h-1zM16,26h1v1h-1zM17,26h1v1h-1zM18,26h1v1h-1zM19,26h1v1h-1zM22,26h1v1h-1zM23,26h1v1h-1zM24,26h1v1h-1zM25,26h1v1h-1zM26,26h1v1h-1zM28,26h1v1h-1zM29,26h1v1h-1zM2,27h1v1h-1zM4,27h1v1h-1zM5,27h1v1h-1zM6,27h1v1h-1zM8,27h1v1h-1zM10,27h1v1h-1zM18,27h1v1h-1zM21,27h1v1h-1zM27,27h1v1h-1zM28,27h1v1h-1zM29,27h1v1h-1zM30,27h1v1h-1zM2,28h1v1h-1zM4,28h1v1h-1zM5,28h1v1h-1zM6,28h1v1h-1zM8,28h1v1h-1zM10,28h1v1h-1zM12,28h1v1h-1zM16,28h1v1h-1zM17,28h1v1h-1zM18,28h1v1h-1zM19,28h1v1h-1zM20,28h1v1h-1zM22,28h1v1h-1zM23,28h1v1h-1zM24,28h1v1h-1zM25,28h1v1h-1zM26,28h1v1h-1zM27,28h1v1h-1zM28,28h1v1h-1zM29,28h1v1h-1zM2,29h1v1h-1zM8,29h1v1h-1zM12,29h1v1h-1zM13,29h1v1h-1zM15,29h1v1h-1zM16,29h1v1h-1zM17,29h1v1h-1zM18,29h1v1h-1zM22,29h1v1h-1zM25,29h1v1h-1zM27,29h1v1h-1zM29,29h1v1h-1zM2,30h1v1h-1zM3,30h1v1h-1zM4,30h1v1h-1zM5,30h1v1h-1zM6,30h1v1h-1zM7,30h1v1h-1zM8,30h1v1h-1zM10,30h1v1h-1zM12,30h1v1h-1zM17,30h1v1h-1zM18,30h1v1h-1zM19,30h1v1h-1zM21,30h1v1h-1zM24,30h1v1h-1zM26,30h1v1h-1zM27,30h1v1h-1zM28,30h1v1h-1z" fill="#1c1c1c"/></svg></div>
+      <div class="pbtns">
+        <a class="btn" href="https://snurly.github.io/si-survey/">Пройти опрос здесь</a>
+        <a class="btn sec" href="https://docs.google.com/spreadsheets/d/1pkP4Q6Kvcou_X8OvSZS2utx5GjXELIxZnqRjbqboDy0/edit">Результаты (для исследователя)</a>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="pnl"><div class="hero" id="shHero"><button class="x" id="shX" type="button" aria-label="Закрыть">×</button></div>
+<div class="in"><h3 id="shT"></h3><dl id="shD"></dl><button class="btn" id="shSave" type="button"></button></div></div></div>
+<div class="toast" id="toast" role="status"><span id="tTxt"></span><button id="tUndo" type="button">Отменить</button></div>
+<script>
+{
+const CATS=["Все","Обязательные","AlemPlus","Digital Bridge","Образование","PR","Мероприятия","Соц. вклад"];
+const ACTS=[
+ {id:1,t:"Сдайте отчётность своевременно",c:"Обязательные",p:"4–6",pv:5,dl:20,hard:"Легко",g:"#c7d7fe"},
+ {id:2,t:"Заполните профиль компании",c:"Обязательные",p:"10–50",pv:30,dl:0,hard:"Легко",g:"#d1fadf"},
+ {id:3,t:"Опубликуйте ИИ-решение на витрине AlemPlus",c:"AlemPlus",p:"20",pv:20,dl:0,hard:"Средне",g:"#e0d4fc"},
+ {id:4,t:"Стенд на Digital Bridge",c:"Digital Bridge",p:"60+",pv:60,dl:0,hard:"Сложно",g:"#fde2c8"},
+ {id:5,t:"Стажировка Tomorrow School: запрос на стажёра",c:"Образование",p:"0",pv:0,dl:0,hard:"Легко",g:"#c9f0f5"},
+ {id:6,t:"Примите на стажировку студентов университетов",c:"Образование",p:"20–60",pv:40,dl:0,hard:"Средне",g:"#c9f0f5"},
+ {id:7,t:"Опубликуйте пост о достижениях компании на портале",c:"PR",p:"7",pv:7,dl:0,hard:"Легко",g:"#fcd9e4"},
+ {id:8,t:"Приведите IT-компанию в Astana Hub",c:"PR",p:"40–100",pv:70,dl:0,hard:"Средне",g:"#fcd9e4"},
+ {id:9,t:"Проведите IT-мероприятие совместно с региональным хабом",c:"Мероприятия",p:"50–140",pv:95,dl:0,hard:"Сложно",g:"#fef0c7"},
+ {id:10,t:"Станьте спикером от лица компании на IT-мероприятиях",c:"Мероприятия",p:"5–20",pv:12,dl:0,hard:"Средне",g:"#fef0c7"},
+ {id:11,t:"Безвозмездно предоставьте IT-продукт для автоматизации процессов",c:"Соц. вклад",p:"64–963",pv:500,dl:0,hard:"Сложно",g:"#d9f2d0"},
+ {id:12,t:"Участвуйте в мероприятиях, проводимых Astana Hub",c:"Мероприятия",p:"2–10",pv:6,dl:0,hard:"Легко",g:"#fef0c7"}
+];
+const $=id=>document.getElementById(id);
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+const st={cat:"Все",q:"",sort:"rel",savedOnly:false,saved:{}};
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function hl(node,text,q){if(!q){node.textContent=text;return}const i=text.toLowerCase().indexOf(q);if(i<0){node.textContent=text;return}
+  node.append(text.slice(0,i));const m=el("mark","",text.slice(i,i+q.length));node.append(m,text.slice(i+q.length))}
+let tTimer,undo=null;
+function toast(txt,fn){$("tTxt").textContent=txt;undo=fn;$("toast").classList.add("show");clearTimeout(tTimer);tTimer=setTimeout(()=>$("toast").classList.remove("show"),3200)}
+$("tUndo").onclick=()=>{if(undo)undo();$("toast").classList.remove("show")};
+function toggleSave(a){st.saved[a.id]=!st.saved[a.id];const on=st.saved[a.id];render();
+  const n=$("savedN");n.classList.remove("bump");void n.offsetWidth;n.classList.add("bump");
+  toast(on?"Сохранено":"Удалено из сохранённых",()=>{st.saved[a.id]=!on;render();if(openId===a.id)fillSheet(a)})}
+function card(a,q){
+  const d=el("div","act"),th=el("div","thumb");d.dataset.id=a.id;d.tabIndex=0;d.setAttribute("role","button");
+  th.style.background="linear-gradient(135deg,"+a.g+",#fff)";
+  const h=el("button","heart"+(st.saved[a.id]?" on":""),"♥");h.type="button";h.title="Сохранить";h.setAttribute("aria-label","Сохранить активность");h.setAttribute("aria-pressed",!!st.saved[a.id]);
+  h.onclick=e=>{e.stopPropagation();toggleSave(a)};th.appendChild(h);d.appendChild(th);
+  const b=el("div","body");const t=el("h4");hl(t,a.t,q);b.appendChild(t);
+  const ch=el("div","chips");ch.appendChild(el("span","chip pts",a.p+" баллов"));ch.appendChild(el("span","chip hard",a.hard));
+  if(a.dl)ch.appendChild(el("span","chip dl","до "+a.dl+" января"));
+  b.appendChild(ch);d.appendChild(b);
+  d.onclick=()=>openSheet(a);d.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openSheet(a)}};
+  return d}
+function flip(g,fn){const first=new Map();if(!reduce)[...g.children].forEach(c=>{if(c.dataset.id)first.set(c.dataset.id,c.getBoundingClientRect())});
+  fn();if(reduce)return;
+  [...g.children].forEach(c=>{const f=first.get(c.dataset.id);if(!c.dataset.id)return;const l=c.getBoundingClientRect();
+    if(f){const dx=f.left-l.left,dy=f.top-l.top;if(dx||dy)c.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:"none"}],{duration:280,easing:"cubic-bezier(.2,.8,.2,1)"})}
+    else c.animate([{opacity:0,transform:"scale(.96)"},{opacity:1,transform:"none"}],{duration:220})})}
+function render(){
+  const rec=$("rec");rec.textContent="";[ACTS[0],ACTS[1],ACTS[6]].forEach(a=>rec.appendChild(card(a,"")));
+  const q=st.q.trim().toLowerCase();
+  const match=a=>(!st.savedOnly||st.saved[a.id])&&(!q||a.t.toLowerCase().includes(q));
+  const pills=$("pills");pills.textContent="";
+  CATS.forEach(c=>{const n=ACTS.filter(a=>(c==="Все"||a.c===c)&&match(a)).length;const p=el("button","pill"+(st.cat===c?" on":""),c);p.type="button";p.appendChild(el("span","ct",String(n)));p.onclick=()=>{st.cat=c;render()};pills.appendChild(p)});
+  const list=ACTS.filter(a=>(st.cat==="Все"||a.c===st.cat)&&match(a));
+  if(st.sort==="pts")list.sort((a,b)=>b.pv-a.pv);
+  if(st.sort==="dl")list.sort((a,b)=>(b.dl>0)-(a.dl>0));
+  const g=$("grid");
+  flip(g,()=>{g.textContent="";
+    if(!list.length){const e=el("div","empty","Ничего не найдено. Сбросьте фильтры или измените запрос.");e.appendChild(el("br"));const r=el("button","btn","Сбросить фильтры");r.type="button";r.onclick=resetAll;e.appendChild(r);g.appendChild(e)}
+    list.forEach(a=>g.appendChild(card(a,q)))});
+  $("savedN").textContent=Object.values(st.saved).filter(Boolean).length;
+  $("savedBtn").className="pill"+(st.savedOnly?" on":"");$("savedBtn").setAttribute("aria-pressed",st.savedOnly);
+}
+function resetAll(){st.cat="Все";st.q="";st.sort="rel";st.savedOnly=false;$("q").value="";$("sort").value="rel";render()}
+let openId=0,lastFocus=null;
+function fillSheet(a){$("shHero").style.background="linear-gradient(135deg,"+a.g+",#fff)";$("shT").textContent=a.t;
+  const d=$("shD");d.textContent="";[["Категория",a.c],["Баллы",a.p],["Сложность",a.hard]].concat(a.dl?[["Срок","до "+a.dl+" января"]]:[]).forEach(([k,v])=>{d.appendChild(el("dt","",k));d.appendChild(el("dd","",v))});
+  $("shSave").textContent=st.saved[a.id]?"♥ Сохранено":"♡ Сохранить";$("shSave").onclick=()=>{toggleSave(a);fillSheet(a)}}
+function openSheet(a){openId=a.id;lastFocus=document.activeElement;fillSheet(a);$("sheet").classList.add("open");$("shX").focus()}
+function closeSheet(){openId=0;$("sheet").classList.remove("open");if(lastFocus)lastFocus.focus({preventScroll:true})}
+$("shX").onclick=closeSheet;$("sheet").onclick=e=>{if(e.target.id==="sheet")closeSheet()};
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&openId)closeSheet();
+  if(e.key==="/"&&document.activeElement!==$("q")&&!openId){e.preventDefault();$("q").focus()}});
+$("q").oninput=e=>{st.q=e.target.value;render()};
+$("sort").onchange=e=>{st.sort=e.target.value;render()};
+$("savedBtn").onclick=()=>{st.savedOnly=!st.savedOnly;render()};
+$("pick").onclick=()=>{$("q").focus();$("pills").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})};
+// вклад: плавное заполнение и счётчик
+{const bar=document.querySelector(".contrib .bar i"),num=$("left");bar.style.width="0";bar.style.transition=reduce?"none":"width 1.2s cubic-bezier(.2,.8,.2,1)";
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{bar.style.width="75%"}));
+ if(!reduce){const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1200),e=1-Math.pow(1-k,3);num.textContent=Math.round(125-(125-31)*e);if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}}
+// режим простоя стенда: через 60 с без действий — сброс и подсветка QR
+{let idle;const panel=document.querySelector(".panel");
+ const wake=()=>{panel.classList.remove("attract");clearTimeout(idle);idle=setTimeout(()=>{if(openId)closeSheet();resetAll();const ru=document.querySelector('.lng button[data-l=ru]');if(ru)ru.click();window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});panel.classList.add("attract")},60000)};
+ ["pointerdown","keydown","wheel","touchstart"].forEach(ev=>addEventListener(ev,wake,{passive:true}));wake()}
+render();
+}
+</script>
+<script>
+{
+const KZ={
+"← Модуль · Прототип to-be для кастдева":"← Модуль · Кастдевке арналған to-be прототипі",
+"Инструмент для участников IT-экосистемы: помогает организовать и отслеживать активности, направленные на развитие экосистемы, и получать баллы за участие в сообществе.":"IT-экожүйе қатысушыларына арналған құрал: экожүйені дамытуға бағытталған белсенділіктерді ұйымдастыруға және бақылауға, қауымдастыққа қатысқаны үшін балл алуға көмектеседі.",
+"Прогресс":"Прогресс","История активности":"Белсенділік тарихы","Рейтинг":"Рейтинг",
+"Ваш вклад":"Сіздің үлесіңіз","Осталось":"Қалды:","из 125":"/ 125",
+"баллов до рекомендуемого плана · демо-значения":"балл — ұсынылған жоспарға дейін · демо-мәндер",
+"Рекомендуем выполнить":"Орындауды ұсынамыз","Ближайшие по сроку и самые выгодные по баллам":"Мерзімі жақын және балл бойынша ең тиімділері",
+"Активности":"Белсенділіктер","Поиск по активностям":"Белсенділіктер бойынша іздеу","Сортировка":"Сұрыптау",
+"По релевантности":"Сәйкестігі бойынша","По баллам":"Балдар бойынша","По сроку":"Мерзімі бойынша","Сохранённые":"Сақталғандар",
+"Когда мы вместе — движется вся экосистема":"Біз бірге болғанда — бүкіл экожүйе алға жылжиды","Выбрать активность":"Белсенділік таңдау",
+"Кастдев-стенд":"Кастдев-стенд","Оцените новый модуль":"Жаңа модульді бағалаңыз",
+"Наведите камеру телефона на QR-код: на телефоне откроется окно опроса (5–7 минут).":"Телефон камерасын QR-кодқа бағыттаңыз: телефонда сауалнама терезесі ашылады (5–7 минут).",
+"Пройти опрос здесь":"Сауалнаманы осында өту","Результаты (для исследователя)":"Нәтижелер (зерттеушіге)",
+"Все":"Барлығы","Обязательные":"Міндетті","Образование":"Білім беру","Мероприятия":"Іс-шаралар","Соц. вклад":"Әлеум. үлес",
+"Сдайте отчётность своевременно":"Есептілікті уақтылы тапсырыңыз","Заполните профиль компании":"Компания профилін толтырыңыз",
+"Опубликуйте ИИ-решение на витрине AlemPlus":"AlemPlus витринасында ЖИ-шешімді жариялаңыз","Стенд на Digital Bridge":"Digital Bridge-дегі стенд",
+"Стажировка Tomorrow School: запрос на стажёра":"Tomorrow School тағылымдамасы: тағылымдамашыға сұраныс",
+"Примите на стажировку студентов университетов":"Университет студенттерін тағылымдамаға қабылдаңыз",
+"Опубликуйте пост о достижениях компании на портале":"Порталда компания жетістіктері туралы пост жариялаңыз",
+"Приведите IT-компанию в Astana Hub":"Astana Hub-қа IT-компания әкеліңіз",
+"Проведите IT-мероприятие совместно с региональным хабом":"Өңірлік хабпен бірлесіп IT-іс-шара өткізіңіз",
+"Станьте спикером от лица компании на IT-мероприятиях":"IT-іс-шараларда компания атынан спикер болыңыз",
+"Безвозмездно предоставьте IT-продукт для автоматизации процессов":"Процестерді автоматтандыру үшін IT-өнімді өтеусіз ұсыныңыз",
+"Участвуйте в мероприятиях, проводимых Astana Hub":"Astana Hub өткізетін іс-шараларға қатысыңыз",
+"Легко":"Оңай","Средне":"Орташа","Сложно":"Қиын",
+"Ничего не найдено. Сбросьте фильтры или измените запрос.":"Ештеңе табылмады. Сүзгілерді тастаңыз немесе сұранысты өзгертіңіз.","Сбросить фильтры":"Сүзгілерді тастау",
+"Сохранено":"Сақталды","Удалено из сохранённых":"Сақталғандардан өшірілді","Отменить":"Болдырмау",
+"Категория":"Санат","Баллы":"Балдар","Сложность":"Күрделілігі","Срок":"Мерзімі",
+"♥ Сохранено":"♥ Сақталды","♡ Сохранить":"♡ Сақтау","Сохранить":"Сақтау","Сохранить активность":"Белсенділікті сақтау","Закрыть":"Жабу"
+};
+const RX=[[/^(.+) баллов$/,"$1 балл"],[/^до (\d+) января$/,"$1 қаңтарға дейін"]];
+const ATTR=["placeholder","aria-label","title"];
+let lang="ru";
+const orig=new WeakMap(),origA=new WeakMap();let busy=false;
+const tr=s=>{const k=s.trim();if(!k)return s;let v=KZ[k];if(v==null){for(const[r,t]of RX)if(r.test(k)){v=k.replace(r,t);break}}
+  if(v==null)return s;const a=s.match(/^\s*/)[0],b=s.match(/\s*$/)[0];return a+v+b};
+function doNode(n){
+  if(n.nodeType===3){if(n.parentNode&&/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))return;
+    if(!orig.has(n))orig.set(n,n.nodeValue);const o=orig.get(n),want=lang==="kz"?tr(o):o;if(n.nodeValue!==want)n.nodeValue=want;return}
+  if(n.nodeType!==1||n.closest(".lng"))return;
+  if(n.nodeName==="svg")return;
+  let m=origA.get(n);if(!m){m={};ATTR.forEach(a=>{if(n.hasAttribute(a))m[a]=n.getAttribute(a)});origA.set(n,m)}
+  for(const a in m){const want=lang==="kz"?tr(m[a]):m[a];if(n.getAttribute(a)!==want)n.setAttribute(a,want)}
+  n.childNodes.forEach(doNode)}
+let obs;
+function run(root){busy=true;doNode(root||document.body);if(obs)obs.takeRecords();busy=false}
+obs=new MutationObserver(ms=>{if(busy)return;busy=true;for(const m of ms){
+  if(m.type==="characterData"){const n=m.target;orig.set(n,n.nodeValue);doNode(n)}
+  else if(m.type==="attributes"){const n=m.target,mm=origA.get(n)||{};mm[m.attributeName]=n.getAttribute(m.attributeName);origA.set(n,mm);doNode(n)}
+  else m.addedNodes.forEach(doNode)}obs.takeRecords();busy=false});
+obs.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
+const surveyA=document.querySelector('.pbtns a.btn:not(.sec)'),base=surveyA?surveyA.getAttribute("href").split("?")[0]:"";
+function set(l){lang=l;document.documentElement.lang=l==="kz"?"kk":"ru";
+  document.querySelectorAll(".lng button").forEach(b=>{const on=b.dataset.l===l;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+  if(surveyA)surveyA.setAttribute("href",base+(l==="kz"?"?lang=kz":""));run()}
+document.querySelectorAll(".lng button").forEach(b=>b.onclick=()=>set(b.dataset.l));
+set(lang);
+}
+</script>
+</body>
+</html>

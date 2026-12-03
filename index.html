@@ -202,7 +202,7 @@ F9:'<span class="chip dl">20 қаңтарға дейін</span> Мерзімге
 F11:'Сіз іс-шараға қатысасыз, балдар <b>өздігінен есептеледі</b>, растауды жүктеу қажет емес'
 };
 const LKEY="si_survey_lang";
-let lang=(()=>{try{const q=new URLSearchParams(location.search).get("lang");if(q==="kz"||q==="kk")return "kz";if(q==="ru")return "ru";const v=localStorage.getItem(LKEY);if(v==="kz"||v==="ru")return v}catch(e){}return /^kk/i.test(navigator.language||"")?"kz":"ru"})();
+let lang=(()=>{try{const q=new URLSearchParams(location.search).get("lang");if(q==="kz"||q==="kk")return "kz";if(q==="ru")return "ru";const v=localStorage.getItem(LKEY);if(v==="kz"||v==="ru")return v}catch(e){}return "ru"})();
 const T=x=>lang==="kz"&&KZ[x]!=null?KZ[x]:x;
 let sv,sending=false,err="",dir="fwd",flashId=0,upId=0;
 const KEY="si_survey_draft_v2";
