@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Опрос: новый Social Impact</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f9f9f9;--card:#fff;--ink:#1c1c1c;--ink2:#3b3b3b;--mut:#777;--line:#e3e3e3;--soft:#f4f4f4;
+--g:#2c9d62;--g6:#1d7e4e;--g50:#effaf3;--g100:#d8f3e0;--r:16px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font:16px/1.5 "Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink2);min-height:100vh}
+button{font:inherit;cursor:pointer;color:inherit}
+.top{background:#1c1c1c;color:#fff;padding:12px 18px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+.logo{width:28px;height:28px;border-radius:50%;background:radial-gradient(circle,#1c1c1c 0 26%,#fff 28% 36%,#1c1c1c 38% 50%,#b6b6b6 52% 64%,#e3e3e3 66% 100%);flex:none}
+.top b{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{height:4px;background:#2b2b2b}.prog i{display:block;height:100%;width:0;background:var(--g);transition:width .3s}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 120px}
+.step{animation:fwd .28s cubic-bezier(.2,.8,.2,1)}.step.back{animation-name:bwd}@keyframes fwd{from{transform:translateX(24px);opacity:.4}to{transform:none;opacity:1}}@keyframes bwd{from{transform:translateX(-24px);opacity:.4}to{transform:none;opacity:1}}
+.q{scroll-margin-top:72px}
+.opt{transform:scale(1)}.opt:active{transform:scale(.98)}
+.opt.on .mk{animation:pop .25s ease}@keyframes pop{50%{transform:scale(1.25)}}
+.rk{transition:box-shadow .15s,transform .15s}
+.rk .grip{width:28px;height:38px;flex:none;display:grid;place-items:center;color:#b6b6b6;touch-action:none;cursor:grab;border:0;background:none;padding:0}
+.rk.drag{box-shadow:0 12px 28px rgba(28,28,28,.18);transform:scale(1.02);z-index:2;position:relative;border-color:var(--g)}
+.rk.flash{animation:flash .6s ease}@keyframes flash{0%{background:var(--g50)}100%{background:#fff}}
+.thanks .ok path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .5s .15s ease forwards}@keyframes draw{to{stroke-dashoffset:0}}
+.thanks .ok{animation:pop .4s ease}
+@media(prefers-reduced-motion:reduce){.step,.opt.on .mk,.rk.flash,.rk.up,.kopt.on,.thanks .ok{animation:none}.thanks .ok path{animation:none;stroke-dashoffset:0}.prog i{transition:none}}
+h1,h2{color:var(--ink);text-wrap:balance;overflow-wrap:anywhere}
+h2{font-size:24px;line-height:1.2;margin:4px 0 8px;font-weight:800}
+.muted{color:var(--mut);font-size:15px;margin:0 0 6px}
+.note{color:var(--mut);font-size:13px;font-weight:500}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:14px 0}
+.q{font-weight:600;color:var(--ink);margin:0 0 10px;font-size:16px;overflow-wrap:anywhere}
+.q+.opts,.q+textarea,.q+.scale{margin-bottom:4px}
+.card .q:not(:first-child){margin-top:18px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:11px 14px;min-height:48px;font-weight:500;transition:border-color .15s,background .15s}
+.opt .mk{width:22px;height:22px;border:2px solid #b6b6b6;border-radius:50%;flex:none;display:grid;place-items:center}
+.opt.on{border-color:var(--g);background:var(--g50)}
+.opt.on .mk{border-color:var(--g);background:var(--g)}
+.opt.on .mk::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:16px;background:#fff;color:var(--ink);min-height:88px;resize:vertical}
+input.other{width:100%;margin-top:8px;border:1.5px solid var(--g);border-radius:12px;padding:12px 14px;font:inherit;font-size:16px;background:#fff;color:var(--ink);animation:fwd .2s ease}
+.hint{font-size:13px;color:var(--mut);margin-top:6px}.hint.bad{color:#cc2243}
+input.other[aria-invalid="true"]{border-color:#ff5576}
+input.other:focus,textarea:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 3px var(--g100)}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.scale button{border:1.5px solid var(--line);background:#fff;border-radius:12px;height:56px;font-size:20px;font-weight:700}
+.scale button.on{background:var(--g);border-color:var(--g);color:#fff}
+.mock{background:var(--soft);border-radius:12px;padding:14px;margin:4px 0 0;font-size:14px}
+.bar{height:10px;border-radius:99px;background:#e3e3e3;overflow:hidden}.bar i{display:block;height:100%;width:75%;background:var(--g);border-radius:99px}
+.chip{font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:#fff;color:var(--ink2);white-space:nowrap}
+.chip.pts{background:var(--g50);color:var(--g6)}.chip.dl{background:#ffd5dd;color:#9a1a32}.chip.hard{background:#fff2d9;color:#74561a}
+.heart{width:30px;height:30px;border-radius:50%;background:#fff;color:#b6b6b6;font-size:16px}.heart.on{color:#ff2b54}
+.rk{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;background:#fff}
+.rk .n{width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+.rk .t{flex:1;font-weight:600;font-size:14px;color:var(--ink);line-height:1.3;overflow-wrap:anywhere}
+.rk .t .muted{font-weight:500;font-size:12px;margin:2px 0 0}
+.rk .qt{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:6px 10px;font-size:12px;font-weight:600;color:var(--mut);white-space:nowrap;flex:none}
+.rk .qt.on{background:var(--g50);color:var(--g6);border-color:var(--g)}
+.rk .mv{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;width:38px;height:38px;flex:none;font-size:16px}
+.rk .mv:disabled{opacity:.3;cursor:default}
+@media(max-width:420px){.rk{flex-wrap:wrap}.rk .t{flex-basis:calc(100% - 80px)}.rk .qt{margin-left:72px;margin-right:auto}}
+.feat-card{background:#fff;border:2px solid var(--g);border-radius:18px;padding:16px;margin:4px 0 14px;box-shadow:0 8px 24px rgba(44,157,98,.14)}
+.feat-card .lbl,.rate-frame .lbl{display:inline-block;background:var(--g);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
+.feat-card h2{margin:10px 0 12px}
+.prev{display:grid;gap:10px}
+.prev .pane{border-radius:12px;padding:12px;background:var(--soft);font-size:14px}
+.prev .pane.new{background:var(--g50);outline:1px dashed var(--g);outline-offset:-1px}
+.prev .tag{display:block;font-size:11px;font-weight:700;color:var(--mut);margin-bottom:6px;letter-spacing:.02em}
+.prev img{width:100%;display:block;border-radius:8px;border:1px solid var(--line);background:#fff}
+.krow{margin-top:14px}
+.krow .kh{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--ink);font-size:15px;margin-bottom:8px}
+.ic{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800;flex:none}
+.ic.yes{background:var(--g)}.ic.no{background:#ff5576}
+.kopts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.kopt{display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;border:1.5px solid var(--line);background:#fff;border-radius:12px;min-height:60px;padding:6px 3px;font-size:11.5px;letter-spacing:-.01em;font-weight:600;line-height:1.2;color:var(--ink2);transition:background .15s,border-color .15s}
+.kopt.on{background:var(--g);border-color:var(--g);color:#fff;animation:pop .25s ease}
+.kopt span{display:block;max-width:100%;overflow-wrap:anywhere;word-break:break-word;-webkit-hyphens:auto;hyphens:auto}
+@media(max-width:380px){.kopts{gap:4px}.kopt{font-size:10.5px;padding:5px 2px;min-height:64px}}
+.rate-frame{border:2px solid var(--g);border-radius:16px;padding:14px;background:var(--g50);margin-bottom:6px}
+.rate-frame .q{margin-top:10px}
+.ends{display:flex;justify-content:space-between;gap:8px;color:var(--mut);font-size:13px;margin-top:8px}
+.stat{display:inline-flex;align-items:center;gap:6px;background:#fff8e6;color:#9a6b00;font-weight:700;font-size:13px;padding:5px 12px;border-radius:99px;border:1px solid #ffd88d}
+.zone{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--mut);margin:14px 0 8px}.zone::after{content:"";flex:1;height:1px;background:var(--line)}
+.zone.gold{color:#9a6b00}
+.rk.top{border-color:#ffd88d;background:linear-gradient(90deg,#fff8e6,#fff 70%)}
+.rk .n.m1{background:#ffbe41;color:#1c1c1c;box-shadow:0 0 0 3px #ffecc6}.rk .n.m2{background:#cdcdcd;color:#1c1c1c}.rk .n.m3{background:#d19b34}
+.rk.up{animation:rise .7s ease}@keyframes rise{0%{transform:scale(1.04);box-shadow:0 0 0 4px #ffbe41}100%{transform:none;box-shadow:none}}
+.rk .qt.on::before{content:"★ "}
+.foot{position:fixed;left:0;right:0;bottom:0;background:rgba(249,249,249,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.foot .in{max-width:640px;margin:0 auto;display:flex;gap:10px}
+.btn{border:0;border-radius:12px;background:var(--g);color:#fff;font-weight:600;padding:0 22px;height:52px;font-size:16px;flex:1}
+.btn:disabled{background:#cdcdcd;cursor:not-allowed}
+.btn.sec{background:#fff;color:var(--ink);border:1.5px solid var(--line);flex:none;padding:0 18px}
+.err{background:#ffd5dd;color:#9a1a32;border-radius:12px;padding:12px 14px;margin-top:12px;font-size:14px}
+.thanks{text-align:center;padding-top:30px}
+.thanks .ok{width:88px;height:88px;border-radius:50%;background:var(--g);margin:0 auto 18px;display:grid;place-items:center}
+</style>
+</head>
+<body>
+<header class="top"><b>Опрос: новый Social Impact</b></header>
+<div class="prog"><i id="prog"></i></div>
+<main class="wrap" id="main"></main>
+<div class="foot" id="foot"><div class="in"><button class="btn sec" id="back" type="button">Назад</button><button class="btn" id="next" type="button">Далее</button></div></div>
+
+<script>
+{
+const ACTS=[
+ {id:1,t:"Сдайте отчётность своевременно",c:"Обязательные",p:"4–6"},
+ {id:2,t:"Заполните профиль компании",c:"Обязательные",p:"10–50"},
+ {id:3,t:"Опубликуйте ИИ-решение на витрине AlemPlus",c:"AlemPlus",p:"20"},
+ {id:4,t:"Стенд на Digital Bridge",c:"Digital Bridge",p:"60+"},
+ {id:5,t:"Стажировка Tomorrow School: запрос на стажёра",c:"Образование",p:"0"},
+ {id:6,t:"Примите на стажировку студентов университетов",c:"Образование",p:"20–60"},
+ {id:7,t:"Опубликуйте пост о достижениях компании на портале",c:"PR",p:"7"},
+ {id:8,t:"Приведите IT-компанию в Astana Hub",c:"PR",p:"40–100"},
+ {id:9,t:"Проведите IT-мероприятие совместно с региональным хабом",c:"Мероприятия",p:"50–140"},
+ {id:10,t:"Станьте спикером от лица компании на IT-мероприятиях",c:"Мероприятия",p:"5–20"},
+ {id:11,t:"Безвозмездно предоставьте IT-продукт для автоматизации процессов",c:"Соц. вклад",p:"64–963"},
+ {id:12,t:"Участвуйте в мероприятиях, проводимых Astana Hub",c:"Мероприятия",p:"2–10"}
+];
+const FEATS=[
+ {id:"F2",name:"Блок «Ваш вклад» с остатком до плана",mock:'<div class="bar" style="margin:0 0 6px"><i style="width:75%"></i></div>Баланс: <b>60 из 80</b> · осталось <b>20</b> баллов до плана'},
+ {id:"F3",name:"Фильтры по категориям и поиск по активностям",mock:'<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip">Все</span><span class="chip">Обязательные</span><span class="chip">PR</span><span class="chip">Мероприятия</span></div><div class="chip" style="margin-top:8px;display:inline-block">Поиск: «стажировка»</div>'},
+ {id:"F5",name:"Сохранённые активности (избранное)",mock:'<span class="heart on" style="display:inline-grid;place-items:center">♥</span> Отложить активность «на потом» и вернуться к ней одним кликом'},
+ {id:"F6",name:"Блок «Рекомендуем выполнить»",mock:'Три активности, которые стоит сделать сейчас: ближайший срок, мало усилий, много баллов'},
+ {id:"F7",name:"Страница активности: инструкция, критерии, баллы",mock:'<b>Как выполнить</b><br>1. Шаг один<br>2. Шаг два<br><b>Что считается выполнением</b> · <b>Сколько баллов</b>'},
+ {id:"F8",name:"Статусы и подтверждение выполнения",mock:'<span class="chip">Не начато</span> <span class="chip hard">На проверке</span> <span class="chip pts">Засчитано</span><br><span class="note">Загрузите подтверждение и следите за статусом</span>'},
+ {id:"F9",name:"Напоминания о дедлайнах",mock:'<span class="chip dl">до 20 января</span> За 7 и 1 день до срока приходит уведомление на почту и в кабинет'},
+ {id:"F11",name:"Автозасчёт баллов через интеграции (AlemPlus, Digital Bridge, Tomorrow School)",mock:'Вы участвуете в событии, баллы <b>начисляются сами</b>, подтверждение загружать не нужно'}
+];
+const FOPT=["Мне это понравится","Так и должно быть","Мне всё равно","Могу смириться","Мне это не понравится"];
+const KSHORT=["Нравится","Так и должно быть","Всё равно","Смирюсь","Не нравится"];
+const ASIS="data:image/jpeg;base64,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";
+const ROLES=["Руководитель / основатель","Продукт / операционка","Маркетинг / PR","HR / образование","Отчётность / финансы","Другое"];
+
+let sv,sending=false,err="",dir="fwd",flashId=0,upId=0;
+const KEY="si_survey_draft_v2";
+const API="https://script.google.com/macros/s/AKfycbw9NpA2j53LPxJnwfpqUOm9fnhmvtRyRQ7h6D36kDqmg46RXms3ba23J1JU8ime1XI/exec";
+function reset(clear){sv={step:0,role:"",roleOther:"",kano:{},rank:ACTS.map(a=>a.id),take:{},usecase:"",like:"",dislike:"",add:"",pain:"",ease:0,note:""};err="";if(clear!==false)try{localStorage.removeItem(KEY)}catch(e){}}
+reset(false);
+try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d&&typeof d.step==="number"&&Array.isArray(d.rank)&&d.rank.length===ACTS.length)sv=d}catch(e){}
+function saveDraft(){try{localStorage.setItem(KEY,JSON.stringify(sv))}catch(e){}}
+function buzz(){try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}}
+function buzz2(){try{navigator.vibrate&&navigator.vibrate([10,40,20])}catch(e){}}
+const $=id=>document.getElementById(id);
+function h(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+const byId=id=>ACTS.find(a=>a.id===id);
+function area(key,c){const t=h("textarea");t.value=sv[key];t.oninput=()=>{sv[key]=t.value;saveDraft()};c.appendChild(t)}
+
+const NF=FEATS.length, RANK=NF+1, OPEN=NF+2, LAST=NF+3, DONE=NF+4;
+function ok(){const s=sv.step;
+  if(s===0)return !!sv.role&&(sv.role!=="Другое"||(sv.roleOther||"").trim().length>=2);
+  if(s>=1&&s<=NF){const k=sv.kano[FEATS[s-1].id];return k&&k[0]&&k[1]}
+  if(s===LAST)return !!sv.ease;
+  return true}
+
+function render(b){
+  const s=sv.step;
+  if(s===0){
+    b.appendChild(h("h2","","Помогите улучшить Social Impact"));
+    b.appendChild(h("p","muted","Это прототип нового интерфейса. Нет правильных ответов: нам важно ваше мнение. Опрос анонимный, займёт 5–7 минут. Вы оцените 8 возможностей, расставите приоритеты по активностям и ответите на один вопрос."));
+    const c=h("div","card");c.appendChild(h("p","q","Кто вы в компании?"));const o=h("div","opts");
+    ROLES.forEach(r=>{const x=h("button","opt"+(sv.role===r?" on":""));x.type="button";x.setAttribute("aria-pressed",sv.role===r);x.appendChild(h("span","mk"));x.appendChild(h("span","",r));x.onclick=()=>{sv.role=r;buzz();draw(true);if(r==="Другое"){const f=$("roleOther");f&&f.focus()}else $("next").focus({preventScroll:true})};o.appendChild(x)});
+    c.appendChild(o);
+    if(sv.role==="Другое"){const f=h("input","other");f.id="roleOther";f.type="text";f.maxLength=200;f.placeholder="Напишите свой вариант";f.setAttribute("aria-label","Свой вариант");f.value=sv.roleOther||"";const hn=h("div","hint","Минимум 2 символа");hn.id="roleHint";const upd=()=>{const n=(sv.roleOther||"").trim().length;hn.classList.toggle("bad",n===1);f.setAttribute("aria-invalid",n===1)};f.setAttribute("aria-describedby","roleHint");f.oninput=()=>{sv.roleOther=f.value;saveDraft();upd();$("next").disabled=sending||!ok()};c.appendChild(f);c.appendChild(hn);upd()}
+    b.appendChild(c);
+  } else if(s>=1&&s<=NF){
+    const f=FEATS[s-1];sv.kano[f.id]=sv.kano[f.id]||[0,0];
+    const fc=h("div","feat-card");fc.appendChild(h("span","lbl","Возможность "+s+" из "+NF));fc.appendChild(h("h2","",f.name));
+    const pv=h("div","prev");
+    if(f.id==="F2"){const a=h("div","pane");a.appendChild(h("span","tag","Сейчас"));const im=document.createElement("img");im.src=ASIS;im.alt="Текущий блок баланса";a.appendChild(im);pv.appendChild(a)}
+    const bp=h("div","pane new");bp.appendChild(h("span","tag",f.id==="F2"?"Будет":"Как это выглядит"));const mk=h("div");mk.innerHTML=f.mock;bp.appendChild(mk);pv.appendChild(bp);
+    fc.appendChild(pv);b.appendChild(fc);
+    const c=h("div","card");c.appendChild(h("p","q","Как вы к этому отнесётесь?"));
+    [["Если это есть",0,"yes","✓"],["Если этого нет",1,"no","✕"]].forEach(([q,j,cl,ic])=>{
+      const row=h("div","krow");const kh=h("div","kh");kh.appendChild(h("span","ic "+cl,ic));kh.appendChild(h("span","",q));row.appendChild(kh);
+      const o=h("div","kopts");
+      KSHORT.forEach((t,i)=>{const on=sv.kano[f.id][j]===i+1;const x=h("button","kopt"+(on?" on":""));x.appendChild(h("span","",t));x.type="button";x.title=FOPT[i];x.setAttribute("aria-pressed",on);x.setAttribute("aria-label",q+": "+FOPT[i]);
+        x.onclick=()=>{sv.kano[f.id][j]=i+1;buzz();draw(true);if(sv.kano[f.id][0]&&sv.kano[f.id][1])$("next").focus({preventScroll:true})};o.appendChild(x)});
+      row.appendChild(o);c.appendChild(row)});
+    b.appendChild(c);
+  } else if(s===RANK){
+    b.appendChild(h("h2","","С чего бы вы начали?"));
+    b.appendChild(h("p","muted","Расставьте активности от самой приоритетной (1) к наименее важной стрелками. Отметьте «В квартал» у тех, что реально возьмёте в этом квартале."));
+    const nTake=Object.values(sv.take).filter(Boolean).length;b.appendChild(h("span","stat","★ В квартал: "+nTake));
+    const list=h("div");list.id="rklist";b.appendChild(list);
+    sv.rank.forEach((id,i)=>{
+      if(i===0)list.appendChild(h("div","zone gold","Ваш топ-3"));
+      if(i===3)list.appendChild(h("div","zone","Остальные"));
+      const a=byId(id),r=h("div","rk"+(i<3?" top":"")+(flashId===id?(i<3&&upId===id?" up":" flash"):""));r.dataset.id=id;
+      const g=h("button","grip");g.type="button";g.setAttribute("aria-label","Перетащить");g.innerHTML='<svg width="12" height="18" viewBox="0 0 12 18" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="3" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="3" cy="15" r="1.6"/><circle cx="9" cy="15" r="1.6"/></svg>';g.onpointerdown=e=>startDrag(e,r);r.appendChild(g);
+      r.appendChild(h("div","n"+(i<3?" m"+(i+1):""),String(i+1)));
+      const t=h("div","t",a.t);t.appendChild(h("div","muted",a.c+" · "+a.p+" баллов"));r.appendChild(t);
+      const qt=h("button","qt"+(sv.take[id]?" on":""),"В квартал");qt.type="button";qt.setAttribute("aria-pressed",!!sv.take[id]);qt.onclick=()=>{sv.take[id]=!sv.take[id];buzz();draw(true)};r.appendChild(qt);
+      const mv=(d)=>()=>{const x=sv.rank,k=i+d;[x[k],x[i]]=[x[i],x[k]];flashId=id;if(k<3&&i>=3){upId=id;buzz2()}else buzz();draw(true)};
+      const up=h("button","mv","↑");up.type="button";up.setAttribute("aria-label","Выше");up.disabled=i===0;up.onclick=mv(-1);
+      const dn=h("button","mv","↓");dn.type="button";dn.setAttribute("aria-label","Ниже");dn.disabled=i===sv.rank.length-1;dn.onclick=mv(1);
+      r.appendChild(up);r.appendChild(dn);list.appendChild(r)});
+  } else if(s===OPEN){
+    const c=h("div","card");
+    [["Как вам в целом Social Impact? Как вы находите нужное?","usecase"],["Что нравится?","like"],["Что не нравится?","dislike"],["Что хотели бы добавить?","add"],["Затычки: что мешает?","pain"]].forEach(([q,k])=>{c.appendChild(h("p","q",q));area(k,c)});
+    b.appendChild(c);
+  } else if(s===LAST){
+    b.appendChild(h("h2","","Последний вопрос"));
+    const c=h("div","card");
+    const fr=h("div","rate-frame");fr.appendChild(h("span","lbl","Оцените от 1 до 5"));
+    fr.appendChild(h("p","q","Насколько легко вам сейчас найти подходящую активность и понять, сколько баллов вам осталось?"));
+    const sc=h("div","scale");[1,2,3,4,5].forEach(n=>{const x=h("button",sv.ease===n?"on":"",String(n));x.type="button";x.onclick=()=>{sv.ease=n;buzz();draw(true)};sc.appendChild(x)});
+    fr.appendChild(sc);const en=h("div","ends");en.appendChild(h("span","","1 — очень сложно"));en.appendChild(h("span","","5 — очень легко"));fr.appendChild(en);
+    c.appendChild(fr);
+    c.appendChild(h("p","q","Чего вам не хватает в модуле? (необязательно)"));area("note",c);
+    b.appendChild(c);
+  } else {
+    const w=h("div","thanks");
+    w.insertAdjacentHTML("beforeend",'<div class="ok"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>');
+    w.appendChild(h("h2","","Спасибо!"));w.appendChild(h("p","muted","Ответ сохранён."));
+    const x=h("button","btn","Пройти опрос заново");x.type="button";x.style.maxWidth="280px";x.onclick=()=>{reset();draw()};w.appendChild(x);b.appendChild(w);
+  }
+}
+function draw(keep){
+  const m=$("main"),y=window.scrollY;m.textContent="";
+  $("prog").style.width=Math.round(sv.step/DONE*100)+"%";
+  $("foot").style.display=sv.step===DONE?"none":"";
+  const box=h("div",keep?"":"step"+(dir==="back"?" back":""));render(box);m.appendChild(box);flashId=0;upId=0;if(sv.step<DONE)saveDraft();
+  if(err)m.appendChild(h("div","err",err));
+  $("back").style.display=sv.step===0?"none":"";
+  const nx=$("next");nx.textContent=sending?"Отправляем…":sv.step===0?"Начать":sv.step===LAST?"Отправить":"Далее";
+  nx.disabled=sending||!ok();
+  window.scrollTo(0,keep?y:0);
+}
+function payload(){return {role:sv.role==="Другое"?"Другое: "+(sv.roleOther||"").trim():sv.role,kano:sv.kano,rank:sv.rank,take:Object.keys(sv.take).filter(k=>sv.take[k]).map(Number),
+  usecase:sv.usecase,like:sv.like,dislike:sv.dislike,add:sv.add,pain:sv.pain,ease:sv.ease,note:sv.note}}
+$("next").onclick=()=>{
+  if(!ok()||sending)return;
+  if(sv.step===LAST){
+    sending=true;err="";draw(true);
+    const done=()=>{sending=false;sv.step=DONE;try{localStorage.removeItem(KEY)}catch(e){}draw()};
+    const fail=()=>{sending=false;err="Не удалось отправить. Проверьте интернет и нажмите «Отправить» ещё раз.";draw(true)};
+    if(window.google&&google.script&&google.script.run)google.script.run.withSuccessHandler(done).withFailureHandler(fail).submit(payload());
+    else fetch(API,{method:"POST",credentials:"omit",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload())})
+      .then(r=>r.json()).then(j=>j&&j.ok?done():fail()).catch(fail);
+    return}
+  sv.step++;err="";draw()};
+$("back").onclick=()=>{if(sv.step>0){sv.step--;err="";dir="back";draw();dir="fwd"}};
+function startDrag(e,row){
+  e.preventDefault();const list=$("rklist");row.classList.add("drag");buzz();
+  const pid=e.pointerId;try{e.target.setPointerCapture(pid)}catch(_){}
+  let lastY=e.clientY;
+  const move=ev=>{if(ev.pointerId!==pid)return;lastY=ev.clientY;
+    if(ev.clientY<90)window.scrollBy(0,-12);else if(ev.clientY>window.innerHeight-110)window.scrollBy(0,12);
+    const rows=[...list.querySelectorAll(".rk")].filter(x=>x!==row);
+    let before=null;for(const x of rows){const rc=x.getBoundingClientRect();if(ev.clientY<rc.top+rc.height/2){before=x;break}}
+    if(before!==row&&before!==row.nextElementSibling){if(before)list.insertBefore(row,before);else list.appendChild(row);buzz()}
+    [...list.querySelectorAll(".rk")].forEach((x,k)=>{const n=x.querySelector(".n");if(n)n.textContent=k+1})};
+  const up=ev=>{if(ev.pointerId!==pid)return;window.removeEventListener("pointermove",move);window.removeEventListener("pointerup",up);window.removeEventListener("pointercancel",up);
+    const old=sv.rank.indexOf(Number(row.dataset.id));sv.rank=[...list.querySelectorAll(".rk")].map(x=>Number(x.dataset.id));flashId=Number(row.dataset.id);
+    const ni=sv.rank.indexOf(flashId);if(ni<3&&old>=3){upId=flashId;buzz2()}draw(true)};
+  window.addEventListener("pointermove",move);window.addEventListener("pointerup",up);window.addEventListener("pointercancel",up)}
+draw();
+}
+</script>
+</body>
+</html>
