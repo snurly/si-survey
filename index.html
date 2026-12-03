@@ -104,6 +104,38 @@ input.other:focus,textarea:focus{outline:none;border-color:var(--g);box-shadow:0
 .err{background:#ffd5dd;color:#9a1a32;border-radius:12px;padding:12px 14px;margin-top:12px;font-size:14px}
 .thanks{text-align:center;padding-top:30px}
 .thanks .ok{width:88px;height:88px;border-radius:50%;background:var(--g);margin:0 auto 18px;display:grid;place-items:center}
+.blk{display:inline-block;font-size:12px;font-weight:700;color:var(--g6);background:var(--g50);border-radius:99px;padding:4px 10px;margin:6px 0 2px}
+.card .hint{margin:-4px 0 10px}
+.opt .ot{flex:1;min-width:0;overflow-wrap:anywhere}
+.opt .lg{display:inline-block;min-width:34px;font-weight:800;color:var(--ink)}
+.opt .sub{color:var(--mut);font-weight:500;margin-left:8px}
+.opt.chk .mk{border-radius:6px}
+.opt.chk.on .mk::after{content:"✓";width:auto;height:auto;background:none;color:#fff;font-size:14px;font-weight:800;line-height:1}
+.opt:disabled{opacity:.45;cursor:not-allowed}
+.shot{margin:0 0 14px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.shot{display:block;width:100%;padding:0;cursor:zoom-in;position:relative;font:inherit}
+.shot img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain}
+.shot .zoom{position:absolute;right:8px;bottom:8px;background:rgba(28,28,28,.78);color:#fff;font-size:12px;font-weight:600;padding:4px 9px;border-radius:99px}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(28,28,28,.86);overflow:auto;padding:56px 10px 20px;display:flex;justify-content:center;align-items:flex-start}
+.lb img{width:100%;max-width:640px;height:auto;border-radius:10px;background:#fff}
+.lbx{position:fixed;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#1c1c1c;font-size:22px;font-weight:700}
+.vk{border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px;background:#fff}
+.vkt{font-size:20px;font-weight:800;color:var(--ink);margin-bottom:10px}
+.vkl{font-size:14px;color:var(--ink);line-height:1.6}
+.vkl .st{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#1d5f3f;color:#fff;font-size:8px;font-weight:800;vertical-align:-4px;margin:0 2px}
+.vkl .g{color:var(--g)}.vkl .mut{color:var(--mut)}
+.vkb{position:relative;height:12px;border-radius:99px;background:#f0f0f0;margin:12px 0 6px;overflow:hidden}
+.vkb i{position:absolute;left:0;top:0;bottom:0;width:50%;border-radius:99px;background:repeating-linear-gradient(135deg,#2c9d62 0 8px,#3aa96f 8px 16px)}
+.vkb s{position:absolute;top:0;bottom:0;width:1px;background:rgba(0,0,0,.12)}
+.vks{display:flex;justify-content:space-between;font-size:11.5px;color:#a0a0a0}
+.scale.s11{grid-template-columns:repeat(11,minmax(0,1fr));gap:4px}
+.scale.s11 button{height:48px;font-size:16px;border-radius:10px}
+@media(max-width:420px){.scale.s11{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}}
+.rate-frame+.rate-frame{margin-top:14px}
+.stat.done{background:var(--g50);color:var(--g6);border-color:var(--g)}
+.q.sm{font-size:14px;margin-top:14px}
+.rk .qt:disabled{opacity:.35;cursor:not-allowed}
+.rk .qt.on::before{content:"★ "}
 </style>
 </head>
 <body>
@@ -114,221 +146,185 @@ input.other:focus,textarea:focus{outline:none;border-color:var(--g);box-shadow:0
 
 <script>
 {
+const API="https://script.google.com/macros/s/AKfycbw9NpA2j53LPxJnwfpqUOm9fnhmvtRyRQ7h6D36kDqmg46RXms3ba23J1JU8ime1XI/exec";
+const ROLES=["Руководитель / основатель","Продукт / операционная деятельность","Маркетинг / PR","HR / обучение сотрудников","Другое"];
+const LEAGUES=[["XS","от 0 до 10 сотрудников"],["S","от 11 до 50 сотрудников"],["M","от 51 до 100 сотрудников"],["L","от 101 до 150 сотрудников"],["XL","от 151 сотрудника"],["Не знаю",""]];
+const INVOLVE=["Да, сам(а) выполнял(а) и отправлял(а) подтверждения","Этим занимается коллега, я в курсе процесса","Нет, вижу модуль впервые"];
+const BAR=["Компания собрала 60 из 120 Social tokens годовой цели","Компания выполнила 60 активностей из 120","Компания на 60-м месте из 120 в рейтинге","Не понимаю, что она показывает"];
+const MISSING=["Что именно нужно сделать","Срок выполнения","Сколько баллов даёт активность","Чем подтвердить выполнение","Пример, как это сделали другие"];
 const ACTS=[
- {id:1,t:"Сдайте отчётность своевременно",c:"Обязательные",p:"4–6"},
- {id:2,t:"Заполните профиль компании",c:"Обязательные",p:"10–50"},
- {id:3,t:"Опубликуйте ИИ-решение на витрине AlemPlus",c:"AlemPlus",p:"20"},
- {id:4,t:"Стенд на Digital Bridge",c:"Digital Bridge",p:"60+"},
- {id:5,t:"Стажировка Tomorrow School: запрос на стажёра",c:"Образование",p:"0"},
- {id:6,t:"Примите на стажировку студентов университетов",c:"Образование",p:"20–60"},
- {id:7,t:"Опубликуйте пост о достижениях компании на портале",c:"PR",p:"7"},
- {id:8,t:"Приведите IT-компанию в Astana Hub",c:"PR",p:"40–100"},
- {id:9,t:"Проведите IT-мероприятие совместно с региональным хабом",c:"Мероприятия",p:"50–140"},
- {id:10,t:"Станьте спикером от лица компании на IT-мероприятиях",c:"Мероприятия",p:"5–20"},
- {id:11,t:"Безвозмездно предоставьте IT-продукт для автоматизации процессов",c:"Соц. вклад",p:"64–963"},
- {id:12,t:"Участвуйте в мероприятиях, проводимых Astana Hub",c:"Мероприятия",p:"2–10"}
+ {id:1,t:"Сдайте отчетность своевременно",time:"~1 час"},
+ {id:2,t:"Заполните профиль компании",time:"~1 час"},
+ {id:3,t:"Опубликуйте собственное ИИ-решение на витрине AlemPlus",time:"~1 час"},
+ {id:4,t:"Станьте участником со стендом на Digital Bridge",time:"~1 час"},
+ {id:5,t:"Приобретите билеты на Digital Bridge",time:"~1 час"},
+ {id:6,t:"Подайте запрос на стажера в рамках программы Tomorrow School",time:"~1 час"},
+ {id:7,t:"Предоставьте обратную связь о первом месяце стажировки в Tomorrow School",time:"~1 час"},
+ {id:8,t:"Предоставьте обратную связь по итогам стажировки в Tomorrow School",time:"~1 час"},
+ {id:9,t:"Проведите гостевую лекцию или воркшоп в партнерских университетах (офлайн)",time:"~1 час"}
 ];
-const FEATS=[
- {id:"F2",name:"Блок «Ваш вклад» с остатком до плана",mock:'<div class="bar" style="margin:0 0 6px"><i style="width:75%"></i></div>Баланс: <b>60 из 80</b> · осталось <b>20</b> баллов до плана'},
- {id:"F3",name:"Фильтры по категориям и поиск по активностям",mock:'<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip">Все</span><span class="chip">Обязательные</span><span class="chip">PR</span><span class="chip">Мероприятия</span></div><div class="chip" style="margin-top:8px;display:inline-block">Поиск: «стажировка»</div>'},
- {id:"F5",name:"Сохранённые активности (избранное)",mock:'<span class="heart on" style="display:inline-grid;place-items:center">♥</span> Отложить активность «на потом» и вернуться к ней одним кликом'},
- {id:"F6",name:"Блок «Рекомендуем выполнить»",mock:'Три активности, которые стоит сделать сейчас: ближайший срок, мало усилий, много баллов'},
- {id:"F7",name:"Страница активности: инструкция, критерии, баллы",mock:'<b>Как выполнить</b><br>1. Шаг один<br>2. Шаг два<br><b>Что считается выполнением</b> · <b>Сколько баллов</b>'},
- {id:"F8",name:"Статусы и подтверждение выполнения",mock:'<span class="chip">Не начато</span> <span class="chip hard">На проверке</span> <span class="chip pts">Засчитано</span><br><span class="note">Загрузите подтверждение и следите за статусом</span>'},
- {id:"F9",name:"Напоминания о дедлайнах",mock:'<span class="chip dl">до 20 января</span> За 7 и 1 день до срока приходит уведомление на почту и в кабинет'},
- {id:"F11",name:"Автозасчёт баллов через интеграции (AlemPlus, Digital Bridge, Tomorrow School)",mock:'Вы участвуете в событии, баллы <b>начисляются сами</b>, подтверждение загружать не нужно'}
-];
-const FOPT=["Мне это понравится","Так и должно быть","Мне всё равно","Могу смириться","Мне это не понравится"];
-const KSHORT=["Нравится","Так и должно быть","Всё равно","Смирюсь","Не нравится"];
-const ASIS="data:image/jpeg;base64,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";
-const ROLES=["Руководитель / основатель","Продукт / операционка","Маркетинг / PR","HR / образование","Отчётность / финансы","Другое"];
-
-
+const DIFFS=["Непонятно, какие активности засчитываются","Сложно подтвердить выполнение","Не видно, сколько осталось до выполнения плана","Активности не подходят нашей компании","Не хватает времени или людей","Непонятно, что компания получает за выполнение","Трудностей нет","Другое"];
+const USEFUL=["Напоминания о сроках","Шаблоны и примеры выполненных активностей","Больше активностей под разные типы компаний","Понятный расчёт баллов","Видеть результаты других компаний"];
 const KZ={
 "Опрос: новый Social Impact":"Сауалнама: жаңа Social Impact",
 "Помогите улучшить Social Impact":"Social Impact-ті жақсартуға көмектесіңіз",
-"Это прототип нового интерфейса. Нет правильных ответов: нам важно ваше мнение. Опрос анонимный, займёт 5–7 минут. Вы оцените 8 возможностей, расставите приоритеты по активностям и ответите на один вопрос.":"Бұл жаңа интерфейстің прототипі. Дұрыс не бұрыс жауап жоқ: бізге сіздің пікіріңіз маңызды. Сауалнама анонимді, 5–7 минут алады. Сіз 8 мүмкіндікті бағалайсыз, белсенділіктердің басымдығын белгілейсіз және бір сұраққа жауап бересіз.",
-"Кто вы в компании?":"Компанияда қандай рөлдесіз?",
-"Руководитель / основатель":"Басшы / құрылтайшы","Продукт / операционка":"Өнім / операциялық жұмыс","Маркетинг / PR":"Маркетинг / PR","HR / образование":"HR / білім беру","Отчётность / финансы":"Есептілік / қаржы","Другое":"Басқа",
+"Мы обновляем модуль Social Impact и хотим понять, что в нём работает, а что стоит улучшить. Правильных ответов нет — нам важно ваше мнение. Опрос анонимный и займёт около 3 минут.":"Біз Social Impact модулін жаңартып жатырмыз және ондағы не жақсы жұмыс істейтінін, нені жақсарту керегін түсінгіміз келеді. Дұрыс немесе қате жауап жоқ, бізге сіздің пікіріңіз маңызды. Сауалнама анонимді, шамамен 3 минут алады.",
+"Блок 1 · О вас":"1-бөлім · Сіз туралы","Блок 2 · Новый интерфейс":"2-бөлім · Жаңа интерфейс","Блок 3 · Ваше мнение":"3-бөлім · Сіздің пікіріңіз",
+"один ответ":"бір жауап","несколько ответов":"бірнеше жауап","до 3 ответов":"3 жауапқа дейін","до 2 ответов":"2 жауапқа дейін","выберите ровно 3":"дәл 3-ін таңдаңыз",
+"Какая у вас роль в компании?":"Компаниядағы рөліңіз қандай?",
+"Руководитель / основатель":"Басшы / құрылтайшы","Продукт / операционная деятельность":"Өнім / операциялық қызмет","Маркетинг / PR":"Маркетинг / PR","HR / обучение сотрудников":"HR / қызметкерлерді оқыту","Другое":"Басқа",
 "Напишите свой вариант":"Өз нұсқаңызды жазыңыз","Свой вариант":"Өз нұсқаңыз","Минимум 2 символа":"Кемінде 2 таңба",
-"Возможность":"Мүмкіндік","из":"/",
-"Сейчас":"Қазір","Будет":"Жаңа нұсқа","Как это выглядит":"Бұл қалай көрінеді","Текущий блок баланса":"Қазіргі баланс блогы",
-"Как вы к этому отнесётесь?":"Бұған қалай қарайсыз?","Если это есть":"Егер бұл болса","Если этого нет":"Егер бұл болмаса",
-"Нравится":"Ұнайды","Так и должно быть":"Солай болуы керек","Всё равно":"Бәрібір","Смирюсь":"Көнемін","Не нравится":"Ұнамайды",
-"Мне это понравится":"Маған бұл ұнайды","Мне всё равно":"Маған бәрібір","Могу смириться":"Көнуге болады","Мне это не понравится":"Маған бұл ұнамайды",
-"С чего бы вы начали?":"Неден бастар едіңіз?",
-"Расставьте активности от самой приоритетной (1) к наименее важной стрелками. Отметьте «В квартал» у тех, что реально возьмёте в этом квартале.":"Белсенділіктерді ең басымынан (1) ең аз маңыздысына дейін көрсеткілермен орналастырыңыз. Осы тоқсанда нақты орындайтындарыңызға «Тоқсанға» деп белгі қойыңыз.",
-"★ В квартал: ":"★ Тоқсанға: ","В квартал":"Тоқсанға","Ваш топ-3":"Сіздің топ-3","Остальные":"Қалғандары",
-"Перетащить":"Сүйреп жылжыту","Выше":"Жоғары","Ниже":"Төмен","баллов":"балл",
-"Обязательные":"Міндетті","Образование":"Білім беру","Мероприятия":"Іс-шаралар","Соц. вклад":"Әлеум. үлес",
-"Сдайте отчётность своевременно":"Есептілікті уақтылы тапсырыңыз",
-"Заполните профиль компании":"Компания профилін толтырыңыз",
-"Опубликуйте ИИ-решение на витрине AlemPlus":"AlemPlus витринасында ЖИ-шешімді жариялаңыз",
-"Стенд на Digital Bridge":"Digital Bridge-дегі стенд",
-"Стажировка Tomorrow School: запрос на стажёра":"Tomorrow School тағылымдамасы: тағылымдамашыға сұраныс",
-"Примите на стажировку студентов университетов":"Университет студенттерін тағылымдамаға қабылдаңыз",
-"Опубликуйте пост о достижениях компании на портале":"Порталда компания жетістіктері туралы пост жариялаңыз",
-"Приведите IT-компанию в Astana Hub":"Astana Hub-қа IT-компания әкеліңіз",
-"Проведите IT-мероприятие совместно с региональным хабом":"Өңірлік хабпен бірлесіп IT-іс-шара өткізіңіз",
-"Станьте спикером от лица компании на IT-мероприятиях":"IT-іс-шараларда компания атынан спикер болыңыз",
-"Безвозмездно предоставьте IT-продукт для автоматизации процессов":"Процестерді автоматтандыру үшін IT-өнімді өтеусіз ұсыныңыз",
-"Участвуйте в мероприятиях, проводимых Astana Hub":"Astana Hub өткізетін іс-шараларға қатысыңыз",
-"Блок «Ваш вклад» с остатком до плана":"Жоспарға дейінгі қалдығы бар «Сіздің үлесіңіз» блогы",
-"Фильтры по категориям и поиск по активностям":"Санаттар бойынша сүзгілер және белсенділіктер бойынша іздеу",
-"Сохранённые активности (избранное)":"Сақталған белсенділіктер (таңдаулылар)",
-"Блок «Рекомендуем выполнить»":"«Орындауды ұсынамыз» блогы",
-"Страница активности: инструкция, критерии, баллы":"Белсенділік беті: нұсқаулық, критерийлер, балдар",
-"Статусы и подтверждение выполнения":"Мәртебелер және орындалуды растау",
-"Напоминания о дедлайнах":"Дедлайндар туралы еске салғыштар",
-"Автозасчёт баллов через интеграции (AlemPlus, Digital Bridge, Tomorrow School)":"Интеграциялар арқылы балдарды автоматты есептеу (AlemPlus, Digital Bridge, Tomorrow School)",
-"Как вам в целом Social Impact? Как вы находите нужное?":"Жалпы Social Impact сізге қалай? Қажетті нәрсені қалай табасыз?",
-"Что нравится?":"Не ұнайды?","Что не нравится?":"Не ұнамайды?","Что хотели бы добавить?":"Тағы не қосқыңыз келеді?","Затычки: что мешает?":"Кедергілер: не бөгет болады?",
-"Последний вопрос":"Соңғы сұрақ","Оцените от 1 до 5":"1-ден 5-ке дейін бағалаңыз",
-"Насколько легко вам сейчас найти подходящую активность и понять, сколько баллов вам осталось?":"Қазір өзіңізге лайық белсенділікті табу және қанша балл қалғанын түсіну сізге қаншалықты оңай?",
-"1 — очень сложно":"1 — өте қиын","5 — очень легко":"5 — өте оңай",
-"Чего вам не хватает в модуле? (необязательно)":"Модульде сізге не жетіспейді? (міндетті емес)",
-"Спасибо!":"Рақмет!","Ответ сохранён.":"Жауап сақталды.","Пройти опрос заново":"Сауалнаманы қайта өту",
+"В какой лиге ваша компания?":"Компанияңыз қай лигада?","Лига определяется по числу сотрудников":"Лига қызметкерлер санымен анықталады",
+"от 0 до 10 сотрудников":"0-ден 10-ға дейін қызметкер","от 11 до 50 сотрудников":"11-ден 50-ге дейін қызметкер","от 51 до 100 сотрудников":"51-ден 100-ге дейін қызметкер","от 101 до 150 сотрудников":"101-ден 150-ге дейін қызметкер","от 151 сотрудника":"151 қызметкерден бастап","Не знаю":"Білмеймін",
+"Вы лично выполняли активности в Social Impact?":"Social Impact-те белсенділіктерді өзіңіз орындадыңыз ба?",
+"Да, сам(а) выполнял(а) и отправлял(а) подтверждения":"Иә, өзім орындап, растауларды жібердім","Этим занимается коллега, я в курсе процесса":"Мұнымен әріптесім айналысады, процесті білемін","Нет, вижу модуль впервые":"Жоқ, модульді алғаш рет көріп тұрмын",
+"Что показывает эта полоса?":"Бұл жолақ нені көрсетеді?","Блок «Ваш вклад» в новом интерфейсе":"Жаңа интерфейстегі «Сіздің үлесіңіз» блогы",
+"Компания собрала 60 из 120 Social tokens годовой цели":"Компания жылдық мақсаттағы 120 Social tokens-тің 60-ын жинады","Компания выполнила 60 активностей из 120":"Компания 120 белсенділіктің 60-ын орындады","Компания на 60-м месте из 120 в рейтинге":"Компания рейтингте 120-ның ішінде 60-шы орында","Не понимаю, что она показывает":"Оның нені көрсететінін түсінбеймін",
+"Насколько понятно, что нужно сделать, чтобы активность засчитали?":"Белсенділік есептелуі үшін не істеу керегі қаншалықты түсінікті?","Карточка активности в новом интерфейсе":"Жаңа интерфейстегі белсенділік карточкасы",
+"Оцените от 1 до 5":"1-ден 5-ке дейін бағалаңыз","Оцените от 0 до 10":"0-ден 10-ға дейін бағалаңыз",
+"1 — совсем непонятно":"1 — мүлдем түсініксіз","5 — полностью понятно":"5 — толық түсінікті",
+"Чего не хватает в описании?":"Сипаттамада не жетіспейді?",
+"Что именно нужно сделать":"Нақты не істеу керек","Срок выполнения":"Орындау мерзімі","Сколько баллов даёт активность":"Белсенділік қанша балл береді","Чем подтвердить выполнение":"Орындалуын немен растау керек","Пример, как это сделали другие":"Басқалардың қалай орындағанының мысалы",
+"Какие 3 активности ваша компания скорее всего выполнит в этом году?":"Компанияңыз биыл қай 3 белсенділікті орындауы ықтимал?",
+"Отметьте ровно 3. Порядок можно менять стрелками: сверху — самые вероятные.":"Дәл 3-ін белгілеңіз. Ретін көрсеткілермен өзгертуге болады: жоғарыда — ең ықтималдары.",
+"Выбрано: ":"Таңдалды: "," из 3":" / 3","Ваш выбор":"Сіздің таңдауыңыз","Остальные":"Қалғандары","Выбрать":"Таңдау","Выбрано":"Таңдалды",
+"Перетащить":"Сүйреп жылжыту","Выше":"Жоғары","Ниже":"Төмен","~1 час":"~1 сағат",
+"Сдайте отчетность своевременно":"Есептілікті уақтылы тапсырыңыз","Заполните профиль компании":"Компания профилін толтырыңыз",
+"Опубликуйте собственное ИИ-решение на витрине AlemPlus":"AlemPlus витринасында өз ЖИ-шешіміңізді жариялаңыз",
+"Станьте участником со стендом на Digital Bridge":"Digital Bridge-ге стендпен қатысушы болыңыз","Приобретите билеты на Digital Bridge":"Digital Bridge-ге билет сатып алыңыз",
+"Подайте запрос на стажера в рамках программы Tomorrow School":"Tomorrow School бағдарламасы аясында тағылымдамашыға сұраныс беріңіз",
+"Предоставьте обратную связь о первом месяце стажировки в Tomorrow School":"Tomorrow School-дағы тағылымдаманың алғашқы айы туралы кері байланыс беріңіз",
+"Предоставьте обратную связь по итогам стажировки в Tomorrow School":"Tomorrow School-дағы тағылымдама қорытындысы бойынша кері байланыс беріңіз",
+"Проведите гостевую лекцию или воркшоп в партнерских университетах (офлайн)":"Серіктес университеттерде қонақ дәрісін немесе воркшоп өткізіңіз (офлайн)",
+"Насколько вероятно, что вы порекомендуете Social Impact коллегам из другой компании-резидента?":"Social Impact-ті басқа резидент-компаниядағы әріптестеріңізге ұсыну ықтималдығыңыз қандай?",
+"0 — точно нет":"0 — әрине жоқ","10 — точно да":"10 — әрине иә",
+"Насколько модуль помогает видеть, как продвигается социальная активность вашей компании?":"Модуль компанияңыздың әлеуметтік белсенділігі қалай алға жылжып жатқанын көруге қаншалықты көмектеседі?",
+"1 — совсем не помогает":"1 — мүлдем көмектеспейді","5 — очень помогает":"5 — өте көмектеседі",
+"С какими трудностями вы сталкиваетесь?":"Қандай қиындықтарға тап боласыз?",
+"Непонятно, какие активности засчитываются":"Қандай белсенділіктер есептелетіні түсініксіз","Сложно подтвердить выполнение":"Орындалуын растау қиын","Не видно, сколько осталось до выполнения плана":"Жоспарды орындауға қанша қалғаны көрінбейді","Активности не подходят нашей компании":"Белсенділіктер компаниямызға сәйкес келмейді","Не хватает времени или людей":"Уақыт немесе адам жетіспейді","Непонятно, что компания получает за выполнение":"Компания орындағаны үшін не алатыны түсініксіз","Трудностей нет":"Қиындықтар жоқ",
+"Что сделало бы модуль полезнее для вас?":"Модульді сіз үшін не пайдалырақ етер еді?",
+"Напоминания о сроках":"Мерзімдер туралы еске салғыштар","Шаблоны и примеры выполненных активностей":"Орындалған белсенділіктердің үлгілері мен мысалдары","Больше активностей под разные типы компаний":"Әртүрлі компанияларға арналған көбірек белсенділік","Понятный расчёт баллов":"Балдарды түсінікті есептеу","Видеть результаты других компаний":"Басқа компаниялардың нәтижелерін көру",
+"Свой вариант (необязательно)":"Өз нұсқаңыз (міндетті емес)",
+"Нажмите, чтобы увеличить":"Үлкейту үшін басыңыз","Закрыть":"Жабу","Ваш вклад":"Сіздің үлесіңіз","Осталось":"Қалды","из":"/","Текущий баланс: 60.":"Ағымдағы баланс: 60.","Спасибо!":"Рақмет!","Ответ сохранён.":"Жауап сақталды.","Пройти опрос заново":"Сауалнаманы қайта өту",
 "Назад":"Артқа","Далее":"Әрі қарай","Начать":"Бастау","Отправить":"Жіберу","Отправляем…":"Жіберілуде…",
 "Не удалось отправить. Проверьте интернет и нажмите «Отправить» ещё раз.":"Жіберу мүмкін болмады. Интернетті тексеріп, «Жіберу» түймесін қайта басыңыз."
 };
-const MOCK_KZ={
-F2:'<div class="bar" style="margin:0 0 6px"><i style="width:75%"></i></div>Баланс: <b>80-нен 60</b> · жоспарға дейін <b>20</b> балл қалды',
-F3:'<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip">Барлығы</span><span class="chip">Міндетті</span><span class="chip">PR</span><span class="chip">Іс-шаралар</span></div><div class="chip" style="margin-top:8px;display:inline-block">Іздеу: «тағылымдама»</div>',
-F5:'<span class="heart on" style="display:inline-grid;place-items:center">♥</span> Белсенділікті «кейінге» қалдырып, оған бір басумен оралу',
-F6:'Қазір орындауға тұрарлық үш белсенділік: жақын мерзім, аз күш, көп балл',
-F7:'<b>Қалай орындау керек</b><br>1. Бірінші қадам<br>2. Екінші қадам<br><b>Орындалды деп не саналады</b> · <b>Қанша балл</b>',
-F8:'<span class="chip">Басталмаған</span> <span class="chip hard">Тексерілуде</span> <span class="chip pts">Есептелді</span><br><span class="note">Растауды жүктеп, мәртебесін бақылаңыз</span>',
-F9:'<span class="chip dl">20 қаңтарға дейін</span> Мерзімге 7 күн және 1 күн қалғанда поштаға және кабинетке хабарлама келеді',
-F11:'Сіз іс-шараға қатысасыз, балдар <b>өздігінен есептеледі</b>, растауды жүктеу қажет емес'
-};
-const LKEY="si_survey_lang";
+const LKEY="si_survey_lang",KEY="si_survey_v2_draft";
 let lang=(()=>{try{const q=new URLSearchParams(location.search).get("lang");if(q==="kz"||q==="kk")return "kz";if(q==="ru")return "ru";const v=localStorage.getItem(LKEY);if(v==="kz"||v==="ru")return v}catch(e){}return "ru"})();
 const T=x=>lang==="kz"&&KZ[x]!=null?KZ[x]:x;
-let sv,sending=false,err="",dir="fwd",flashId=0,upId=0;
-const KEY="si_survey_draft_v2";
-const API="https://script.google.com/macros/s/AKfycbw9NpA2j53LPxJnwfpqUOm9fnhmvtRyRQ7h6D36kDqmg46RXms3ba23J1JU8ime1XI/exec";
-function reset(clear){sv={step:0,role:"",roleOther:"",kano:{},rank:ACTS.map(a=>a.id),take:{},usecase:"",like:"",dislike:"",add:"",pain:"",ease:0,note:""};err="";if(clear!==false)try{localStorage.removeItem(KEY)}catch(e){}}
+let sv,sending=false,err="",dir="fwd",flashId=0;
+function fresh(){return {step:0,role:"",roleOther:"",league:"",involve:"",bar:"",clarity:0,missing:[],picks:[],rank:ACTS.map(a=>a.id),nps:-1,helps:0,diffs:[],diffOther:"",useful:[],usefulOther:""}}
+function reset(clear){sv=fresh();err="";if(clear!==false)try{localStorage.removeItem(KEY)}catch(e){}}
 reset(false);
-try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d&&typeof d.step==="number"&&Array.isArray(d.rank)&&d.rank.length===ACTS.length)sv=d}catch(e){}
+try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d&&typeof d.step==="number"&&Array.isArray(d.rank)&&d.rank.length===ACTS.length)sv=Object.assign(fresh(),d)}catch(e){}
 function saveDraft(){try{localStorage.setItem(KEY,JSON.stringify(sv))}catch(e){}}
 function buzz(){try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}}
-function buzz2(){try{navigator.vibrate&&navigator.vibrate([10,40,20])}catch(e){}}
 const $=id=>document.getElementById(id);
 function h(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 const byId=id=>ACTS.find(a=>a.id===id);
-function area(key,c){const t=h("textarea");t.value=sv[key];t.oninput=()=>{sv[key]=t.value;saveDraft()};c.appendChild(t)}
+const eligible=()=>sv.involve===INVOLVE[0]||sv.involve===INVOLVE[1];
+const len=s=>(s||"").trim().length;
 
-const NF=FEATS.length, RANK=NF+1, OPEN=NF+2, LAST=NF+3, DONE=NF+4;
-function ok(){const s=sv.step;
-  if(s===0)return !!sv.role&&(sv.role!=="Другое"||(sv.roleOther||"").trim().length>=2);
-  if(s>=1&&s<=NF){const k=sv.kano[FEATS[s-1].id];return k&&k[0]&&k[1]}
-  if(s===LAST)return !!sv.ease;
-  return true}
+function blk(b,t){b.appendChild(h("div","blk",T(t)))}
+function qhead(c,q,note){c.appendChild(h("p","q",T(q)));if(note)c.appendChild(h("p","hint",T(note)))}
+function single(c,list,key,labelFn){const o=h("div","opts");list.forEach(v=>{const on=sv[key]===v;const x=h("button","opt"+(on?" on":""));x.type="button";x.setAttribute("aria-pressed",on);x.appendChild(h("span","mk"));const s=h("span","ot");labelFn?labelFn(s,v):s.textContent=T(v);x.appendChild(s);x.onclick=()=>{sv[key]=v;buzz();draw(true)};o.appendChild(x)});c.appendChild(o)}
+function multi(c,list,key,max,excl){const o=h("div","opts");list.forEach(v=>{const arr=sv[key],on=arr.includes(v),full=max&&arr.length>=max&&!on&&!(excl&&v===excl);const x=h("button","opt chk"+(on?" on":"")+(full?" off":""));x.type="button";x.setAttribute("aria-pressed",on);x.disabled=full&&!(excl&&arr.includes(excl));x.appendChild(h("span","mk"));x.appendChild(h("span","ot",T(v)));
+  x.onclick=()=>{let a=sv[key].slice();if(on)a=a.filter(z=>z!==v);else{if(excl&&v===excl)a=[v];else{a=a.filter(z=>z!==excl);if(!max||a.length<max)a.push(v)}}sv[key]=a;buzz();draw(true)};o.appendChild(x)});c.appendChild(o)}
+function other(c,key,id,need){const f=h("input","other");f.id=id;f.type="text";f.maxLength=200;f.placeholder=T("Напишите свой вариант");f.setAttribute("aria-label",T("Свой вариант"));f.value=sv[key]||"";c.appendChild(f);
+  if(need){const hn=h("div","hint",T("Минимум 2 символа"));c.appendChild(hn);const upd=()=>{const n=len(sv[key]);hn.classList.toggle("bad",n===1);f.setAttribute("aria-invalid",n===1)};f.oninput=()=>{sv[key]=f.value;saveDraft();upd();$("next").disabled=sending||!ok()};upd()}
+  else f.oninput=()=>{sv[key]=f.value;saveDraft()}}
+function scale(c,key,from,to,lo,hi,cls){const fr=h("div","rate-frame");fr.appendChild(h("span","lbl",T(to===10?"Оцените от 0 до 10":"Оцените от 1 до 5")));c.appendChild(fr);return fr}
+function scaleRow(fr,key,from,to,lo,hi){const sc=h("div","scale"+(to===10?" s11":""));for(let n=from;n<=to;n++){const x=h("button",sv[key]===n?"on":"",String(n));x.type="button";x.setAttribute("aria-pressed",sv[key]===n);x.onclick=()=>{sv[key]=n;buzz();draw(true)};sc.appendChild(x)}fr.appendChild(sc);const en=h("div","ends");en.appendChild(h("span","",T(lo)));en.appendChild(h("span","",T(hi)));fr.appendChild(en)}
+function shot(c,src,alt){const f=h("button","shot");f.type="button";f.setAttribute("aria-label",T(alt)+". "+T("Нажмите, чтобы увеличить"));const im=document.createElement("img");im.src=src;im.alt=T(alt);f.appendChild(im);f.appendChild(h("span","zoom",T("Нажмите, чтобы увеличить")));f.onclick=()=>lightbox(src,T(alt));c.appendChild(f)}
+function lightbox(src,alt){const o=h("div","lb");o.setAttribute("role","dialog");o.setAttribute("aria-label",alt);const x=h("button","lbx","×");x.type="button";x.setAttribute("aria-label",T("Закрыть"));const im=document.createElement("img");im.src=src;im.alt=alt;o.appendChild(x);o.appendChild(im);const close=()=>{o.remove();document.removeEventListener("keydown",esc)};const esc=e=>{if(e.key==="Escape")close()};x.onclick=close;o.onclick=e=>{if(e.target===o)close()};document.addEventListener("keydown",esc);document.body.appendChild(o);x.focus()}
+function vk(c){const f=h("div","vk");f.setAttribute("role","img");f.setAttribute("aria-label",T("Блок «Ваш вклад» в новом интерфейсе"));f.appendChild(h("div","vkt",T("Ваш вклад")));const l=h("div","vkl");l.appendChild(h("span","",T("Осталось")+" "));l.appendChild(h("span","st","ST"));l.appendChild(h("b","g"," 60"));l.appendChild(h("b",""," "+T("из")+" 120."));l.appendChild(h("span","mut"," "+T("Текущий баланс: 60.")));f.appendChild(l);const bar=h("div","vkb");bar.appendChild(h("i"));[25,50,75].forEach(n=>{const t=h("s");t.style.left=n+"%";bar.appendChild(t)});f.appendChild(bar);const sc=h("div","vks");["0%","25%","50%","75%","100%"].forEach(z=>sc.appendChild(h("span","",z)));f.appendChild(sc);c.appendChild(f)}
 
+const STEPS=[
+ {show:()=>true,ok:()=>!!sv.role&&(sv.role!=="Другое"||len(sv.roleOther)>=2),render(b){
+   b.appendChild(h("h2","",T("Помогите улучшить Social Impact")));
+   b.appendChild(h("p","muted",T("Мы обновляем модуль Social Impact и хотим понять, что в нём работает, а что стоит улучшить. Правильных ответов нет — нам важно ваше мнение. Опрос анонимный и займёт около 3 минут.")));
+   blk(b,"Блок 1 · О вас");const c=h("div","card");qhead(c,"Какая у вас роль в компании?","один ответ");single(c,ROLES,"role");if(sv.role==="Другое")other(c,"roleOther","roleOther",true);b.appendChild(c)}},
+ {show:()=>true,ok:()=>!!sv.league,render(b){blk(b,"Блок 1 · О вас");const c=h("div","card");qhead(c,"В какой лиге ваша компания?","Лига определяется по числу сотрудников");
+   single(c,LEAGUES.map(l=>l[0]),"league",(s,v)=>{const l=LEAGUES.find(z=>z[0]===v);const n=h("b","lg",T(v));s.appendChild(n);if(l[1])s.appendChild(h("span","sub",T(l[1])))});b.appendChild(c)}},
+ {show:()=>true,ok:()=>!!sv.involve,render(b){blk(b,"Блок 1 · О вас");const c=h("div","card");qhead(c,"Вы лично выполняли активности в Social Impact?","один ответ");single(c,INVOLVE,"involve");b.appendChild(c)}},
+ {show:()=>true,ok:()=>!!sv.bar,render(b){blk(b,"Блок 2 · Новый интерфейс");const c=h("div","card");vk(c);qhead(c,"Что показывает эта полоса?","один ответ");single(c,BAR,"bar");b.appendChild(c)}},
+ {show:()=>true,ok:()=>sv.clarity>0,render(b){blk(b,"Блок 2 · Новый интерфейс");const c=h("div","card");shot(c,"assets/q22.jpg","Карточка активности в новом интерфейсе");
+   const fr=scale(c);fr.appendChild(h("p","q",T("Насколько понятно, что нужно сделать, чтобы активность засчитали?")));scaleRow(fr,"clarity",1,5,"1 — совсем непонятно","5 — полностью понятно");
+   if(sv.clarity>0&&sv.clarity<=3){qhead(c,"Чего не хватает в описании?","несколько ответов");multi(c,MISSING,"missing",0)}b.appendChild(c)}},
+ {show:()=>true,ok:()=>sv.picks.length===3,render(b){blk(b,"Блок 2 · Новый интерфейс");
+   b.appendChild(h("h2","",T("Какие 3 активности ваша компания скорее всего выполнит в этом году?")));
+   b.appendChild(h("p","muted",T("Отметьте ровно 3. Порядок можно менять стрелками: сверху — самые вероятные.")));
+   b.appendChild(h("span","stat"+(sv.picks.length===3?" done":""),T("Выбрано: ")+sv.picks.length+T(" из 3")));
+   const list=h("div");list.id="rklist";b.appendChild(list);
+   const order=sv.rank;const np=sv.picks.length;
+   order.forEach((id,i)=>{if(i===0&&np)list.appendChild(h("div","zone gold",T("Ваш выбор")));if(i===np)list.appendChild(h("div","zone",T("Остальные")));
+     const a=byId(id),picked=sv.picks.includes(id),r=h("div","rk"+(picked?" top":"")+(flashId===id?" flash":""));r.dataset.id=id;
+     const g=h("button","grip");g.type="button";g.setAttribute("aria-label",T("Перетащить"));g.innerHTML='<svg width="12" height="18" viewBox="0 0 12 18" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="3" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="3" cy="15" r="1.6"/><circle cx="9" cy="15" r="1.6"/></svg>';g.onpointerdown=e=>startDrag(e,r);r.appendChild(g);
+     r.appendChild(h("div","n"+(picked?" m"+(sv.picks.indexOf(id)+1):""),String(i+1)));
+     const t=h("div","t",T(a.t));t.appendChild(h("div","muted",T(a.time)));r.appendChild(t);
+     const full=np>=3&&!picked;const qt=h("button","qt"+(picked?" on":""),T(picked?"Выбрано":"Выбрать"));qt.type="button";qt.disabled=full;qt.setAttribute("aria-pressed",picked);qt.onclick=()=>togglePick(id);r.appendChild(qt);
+     const mv=d=>()=>{const x=sv.rank,k=i+d;if((k<np)!==(i<np))return;[x[k],x[i]]=[x[i],x[k]];syncPicks();flashId=id;buzz();draw(true)};
+     const up=h("button","mv","↑");up.type="button";up.setAttribute("aria-label",T("Выше"));up.disabled=i===0||i===np;up.onclick=mv(-1);
+     const dn=h("button","mv","↓");dn.type="button";dn.setAttribute("aria-label",T("Ниже"));dn.disabled=i===order.length-1||i===np-1;dn.onclick=mv(1);
+     r.appendChild(up);r.appendChild(dn);list.appendChild(r)})}},
+ {show:()=>true,ok:()=>sv.helps>0&&(!eligible()||sv.nps>=0),render(b){blk(b,"Блок 3 · Ваше мнение");const c=h("div","card");
+   if(eligible()){const fr=scale(c,null,0,10);fr.appendChild(h("p","q",T("Насколько вероятно, что вы порекомендуете Social Impact коллегам из другой компании-резидента?")));scaleRow(fr,"nps",0,10,"0 — точно нет","10 — точно да")}
+   const fr2=scale(c);fr2.appendChild(h("p","q",T("Насколько модуль помогает видеть, как продвигается социальная активность вашей компании?")));scaleRow(fr2,"helps",1,5,"1 — совсем не помогает","5 — очень помогает");b.appendChild(c)}},
+ {show:()=>eligible(),ok:()=>sv.diffs.length>0&&(!sv.diffs.includes("Другое")||len(sv.diffOther)>=2),render(b){blk(b,"Блок 3 · Ваше мнение");const c=h("div","card");qhead(c,"С какими трудностями вы сталкиваетесь?","до 3 ответов");multi(c,DIFFS,"diffs",3,"Трудностей нет");if(sv.diffs.includes("Другое"))other(c,"diffOther","diffOther",true);b.appendChild(c)}},
+ {show:()=>true,ok:()=>true,render(b){blk(b,"Блок 3 · Ваше мнение");const c=h("div","card");qhead(c,"Что сделало бы модуль полезнее для вас?","до 2 ответов");multi(c,USEFUL,"useful",2);c.appendChild(h("p","q sm",T("Свой вариант (необязательно)")));other(c,"usefulOther","usefulOther",false);b.appendChild(c)}}
+];
+function togglePick(id){let p=sv.picks.slice();if(p.includes(id))p=p.filter(z=>z!==id);else if(p.length<3)p.push(id);else return;
+  const rest=sv.rank.filter(z=>!p.includes(z));const ordered=sv.rank.filter(z=>p.includes(z));const keep=ordered.filter(z=>sv.picks.includes(z));const added=p.filter(z=>!sv.picks.includes(z));
+  sv.picks=keep.concat(added);sv.rank=sv.picks.concat(rest);flashId=id;buzz();draw(true)}
+function syncPicks(){sv.picks=sv.rank.slice(0,sv.picks.length)}
+const vis=()=>STEPS.map((s,i)=>i).filter(i=>STEPS[i].show());
+const DONE=STEPS.length;
+function ok(){return sv.step>=DONE||STEPS[sv.step].ok()}
+function isLast(){const v=vis();return sv.step===v[v.length-1]}
 function render(b){
-  const s=sv.step;
-  if(s===0){
-    b.appendChild(h("h2","",T("Помогите улучшить Social Impact")));
-    b.appendChild(h("p","muted",T("Это прототип нового интерфейса. Нет правильных ответов: нам важно ваше мнение. Опрос анонимный, займёт 5–7 минут. Вы оцените 8 возможностей, расставите приоритеты по активностям и ответите на один вопрос.")));;
-    const c=h("div","card");c.appendChild(h("p","q",T("Кто вы в компании?")));const o=h("div","opts");
-    ROLES.forEach(r=>{const x=h("button","opt"+(sv.role===r?" on":""));x.type="button";x.setAttribute("aria-pressed",sv.role===r);x.appendChild(h("span","mk"));x.appendChild(h("span","",T(r)));x.onclick=()=>{sv.role=r;buzz();draw(true);if(r==="Другое"){const f=$("roleOther");f&&f.focus()}else $("next").focus({preventScroll:true})};o.appendChild(x)});
-    c.appendChild(o);
-    if(sv.role==="Другое"){const f=h("input","other");f.id="roleOther";f.type="text";f.maxLength=200;f.placeholder=T("Напишите свой вариант");f.setAttribute("aria-label",T("Свой вариант"));f.value=sv.roleOther||"";const hn=h("div","hint",T("Минимум 2 символа"));hn.id="roleHint";const upd=()=>{const n=(sv.roleOther||"").trim().length;hn.classList.toggle("bad",n===1);f.setAttribute("aria-invalid",n===1)};f.setAttribute("aria-describedby","roleHint");f.oninput=()=>{sv.roleOther=f.value;saveDraft();upd();$("next").disabled=sending||!ok()};c.appendChild(f);c.appendChild(hn);upd()}
-    b.appendChild(c);
-  } else if(s>=1&&s<=NF){
-    const f=FEATS[s-1];sv.kano[f.id]=sv.kano[f.id]||[0,0];
-    const fc=h("div","feat-card");fc.appendChild(h("span","lbl",T("Возможность")+" "+s+" "+T("из")+" "+NF));fc.appendChild(h("h2","",T(f.name)));
-    const pv=h("div","prev");
-    if(f.id==="F2"){const a=h("div","pane");a.appendChild(h("span","tag",T("Сейчас")));const im=document.createElement("img");im.src=ASIS;im.alt=T("Текущий блок баланса");a.appendChild(im);pv.appendChild(a)}
-    const bp=h("div","pane new");bp.appendChild(h("span","tag",T(f.id==="F2"?"Будет":"Как это выглядит")));const mk=h("div");mk.innerHTML=lang==="kz"&&MOCK_KZ[f.id]?MOCK_KZ[f.id]:f.mock;bp.appendChild(mk);pv.appendChild(bp);
-    fc.appendChild(pv);b.appendChild(fc);
-    const c=h("div","card");c.appendChild(h("p","q",T("Как вы к этому отнесётесь?")));
-    [["Если это есть",0,"yes","✓"],["Если этого нет",1,"no","✕"]].forEach(([q0,j,cl,ic])=>{const q=T(q0);
-      const row=h("div","krow");const kh=h("div","kh");kh.appendChild(h("span","ic "+cl,ic));kh.appendChild(h("span","",q));row.appendChild(kh);
-      const o=h("div","kopts");
-      KSHORT.forEach((t,i)=>{const on=sv.kano[f.id][j]===i+1;const x=h("button","kopt"+(on?" on":""));x.appendChild(h("span","",T(t)));x.type="button";x.title=T(FOPT[i]);x.setAttribute("aria-pressed",on);x.setAttribute("aria-label",q+": "+T(FOPT[i]));
-        x.onclick=()=>{sv.kano[f.id][j]=i+1;buzz();draw(true);if(sv.kano[f.id][0]&&sv.kano[f.id][1])$("next").focus({preventScroll:true})};o.appendChild(x)});
-      row.appendChild(o);c.appendChild(row)});
-    b.appendChild(c);
-  } else if(s===RANK){
-    b.appendChild(h("h2","",T("С чего бы вы начали?")));
-    b.appendChild(h("p","muted",T("Расставьте активности от самой приоритетной (1) к наименее важной стрелками. Отметьте «В квартал» у тех, что реально возьмёте в этом квартале.")));;
-    const nTake=Object.values(sv.take).filter(Boolean).length;b.appendChild(h("span","stat",T("★ В квартал: ")+nTake));
-    const list=h("div");list.id="rklist";b.appendChild(list);
-    sv.rank.forEach((id,i)=>{
-      if(i===0)list.appendChild(h("div","zone gold",T("Ваш топ-3")));
-      if(i===3)list.appendChild(h("div","zone",T("Остальные")));
-      const a=byId(id),r=h("div","rk"+(i<3?" top":"")+(flashId===id?(i<3&&upId===id?" up":" flash"):""));r.dataset.id=id;
-      const g=h("button","grip");g.type="button";g.setAttribute("aria-label",T("Перетащить"));g.innerHTML='<svg width="12" height="18" viewBox="0 0 12 18" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="3" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="3" cy="15" r="1.6"/><circle cx="9" cy="15" r="1.6"/></svg>';g.onpointerdown=e=>startDrag(e,r);r.appendChild(g);
-      r.appendChild(h("div","n"+(i<3?" m"+(i+1):""),String(i+1)));
-      const t=h("div","t",T(a.t));t.appendChild(h("div","muted",T(a.c)+" · "+a.p+" "+T("баллов")));r.appendChild(t);
-      const qt=h("button","qt"+(sv.take[id]?" on":""),T("В квартал"));qt.type="button";qt.setAttribute("aria-pressed",!!sv.take[id]);qt.onclick=()=>{sv.take[id]=!sv.take[id];buzz();draw(true)};r.appendChild(qt);
-      const mv=(d)=>()=>{const x=sv.rank,k=i+d;[x[k],x[i]]=[x[i],x[k]];flashId=id;if(k<3&&i>=3){upId=id;buzz2()}else buzz();draw(true)};
-      const up=h("button","mv","↑");up.type="button";up.setAttribute("aria-label",T("Выше"));up.disabled=i===0;up.onclick=mv(-1);
-      const dn=h("button","mv","↓");dn.type="button";dn.setAttribute("aria-label",T("Ниже"));dn.disabled=i===sv.rank.length-1;dn.onclick=mv(1);
-      r.appendChild(up);r.appendChild(dn);list.appendChild(r)});
-  } else if(s===OPEN){
-    const c=h("div","card");
-    [["Как вам в целом Social Impact? Как вы находите нужное?","usecase"],["Что нравится?","like"],["Что не нравится?","dislike"],["Что хотели бы добавить?","add"],["Затычки: что мешает?","pain"]].forEach(([q,k])=>{c.appendChild(h("p","q",T(q)));area(k,c)});
-    b.appendChild(c);
-  } else if(s===LAST){
-    b.appendChild(h("h2","",T("Последний вопрос")));
-    const c=h("div","card");
-    const fr=h("div","rate-frame");fr.appendChild(h("span","lbl",T("Оцените от 1 до 5")));
-    fr.appendChild(h("p","q",T("Насколько легко вам сейчас найти подходящую активность и понять, сколько баллов вам осталось?")));
-    const sc=h("div","scale");[1,2,3,4,5].forEach(n=>{const x=h("button",sv.ease===n?"on":"",String(n));x.type="button";x.onclick=()=>{sv.ease=n;buzz();draw(true)};sc.appendChild(x)});
-    fr.appendChild(sc);const en=h("div","ends");en.appendChild(h("span","",T("1 — очень сложно")));en.appendChild(h("span","",T("5 — очень легко")));fr.appendChild(en);
-    c.appendChild(fr);
-    c.appendChild(h("p","q",T("Чего вам не хватает в модуле? (необязательно)")));area("note",c);
-    b.appendChild(c);
-  } else {
-    const w=h("div","thanks");
-    w.insertAdjacentHTML("beforeend",'<div class="ok"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>');
-    w.appendChild(h("h2","",T("Спасибо!")));w.appendChild(h("p","muted",T("Ответ сохранён.")));
-    const x=h("button","btn",T("Пройти опрос заново"));x.type="button";x.style.maxWidth="280px";x.onclick=()=>{reset();draw()};w.appendChild(x);b.appendChild(w);
-  }
-}
+  if(sv.step<DONE){STEPS[sv.step].render(b);return}
+  const w=h("div","thanks");
+  w.insertAdjacentHTML("beforeend",'<div class="ok"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>');
+  w.appendChild(h("h2","",T("Спасибо!")));w.appendChild(h("p","muted",T("Ответ сохранён.")));
+  const x=h("button","btn",T("Пройти опрос заново"));x.type="button";x.style.maxWidth="280px";x.onclick=()=>{reset();draw()};w.appendChild(x);b.appendChild(w)}
 function draw(keep){
   const m=$("main"),y=window.scrollY;m.textContent="";
-  $("prog").style.width=Math.round(sv.step/DONE*100)+"%";
-  $("foot").style.display=sv.step===DONE?"none":"";
-  const box=h("div",keep?"":"step"+(dir==="back"?" back":""));render(box);m.appendChild(box);flashId=0;upId=0;if(sv.step<DONE)saveDraft();
+  const v=vis(),pos=sv.step>=DONE?v.length:Math.max(0,v.indexOf(sv.step));
+  $("prog").style.width=Math.round(pos/v.length*100)+"%";
+  $("foot").style.display=sv.step>=DONE?"none":"";
+  const box=h("div",keep?"":"step"+(dir==="back"?" back":""));render(box);m.appendChild(box);flashId=0;if(sv.step<DONE)saveDraft();
   if(err)m.appendChild(h("div","err",err));
-  $("back").style.display=sv.step===0?"none":"";
-  const nx=$("next");nx.textContent=T(sending?"Отправляем…":sv.step===0?"Начать":sv.step===LAST?"Отправить":"Далее");
+  $("back").style.display=sv.step===0||sv.step>=DONE?"none":"";
+  const nx=$("next");nx.textContent=T(sending?"Отправляем…":sv.step===0?"Начать":isLast()?"Отправить":"Далее");nx.disabled=sending||!ok();
   $("back").textContent=T("Назад");$("ttl").textContent=T("Опрос: новый Social Impact");document.documentElement.lang=lang==="kz"?"kk":"ru";document.title=T("Опрос: новый Social Impact");
   document.querySelectorAll(".lng button").forEach(b=>{const on=b.dataset.l===lang;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
-  nx.disabled=sending||!ok();
-  window.scrollTo(0,keep?y:0);
-}
-function payload(){return {role:sv.role==="Другое"?"Другое: "+(sv.roleOther||"").trim():sv.role,kano:sv.kano,rank:sv.rank,take:Object.keys(sv.take).filter(k=>sv.take[k]).map(Number),
-  usecase:sv.usecase,like:sv.like,dislike:sv.dislike,add:sv.add,pain:sv.pain,ease:sv.ease,note:sv.note,lang:lang}}
-$("next").onclick=()=>{
-  if(!ok()||sending)return;
-  if(sv.step===LAST){
-    sending=true;err="";draw(true);
-    const done=()=>{sending=false;sv.step=DONE;try{localStorage.removeItem(KEY)}catch(e){}draw()};
-    const fail=()=>{sending=false;err=T("Не удалось отправить. Проверьте интернет и нажмите «Отправить» ещё раз.");draw(true)};
-    if(window.google&&google.script&&google.script.run)google.script.run.withSuccessHandler(done).withFailureHandler(fail).submit(payload());
-    else fetch(API,{method:"POST",credentials:"omit",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload())})
-      .then(r=>r.json()).then(j=>j&&j.ok?done():fail()).catch(fail);
-    return}
-  sv.step++;err="";draw()};
+  window.scrollTo(0,keep?y:0)}
+function payload(){const el=eligible();return {v:2,lang,role:sv.role==="Другое"?"Другое: "+sv.roleOther.trim():sv.role,league:sv.league,involve:sv.involve,bar:sv.bar,clarity:sv.clarity,
+  missing:sv.clarity<=3?sv.missing:[],picks:sv.picks,rank:sv.rank,nps:el?sv.nps:"",helps:sv.helps,diffs:el?sv.diffs:[],diffOther:el&&sv.diffs.includes("Другое")?sv.diffOther.trim():"",useful:sv.useful,usefulOther:sv.usefulOther.trim()}}
+function next(){const v=vis();const i=v.indexOf(sv.step);return i<0||i===v.length-1?DONE:v.at(i+1)}
+function prev(){const v=vis();const i=v.indexOf(sv.step);return i<=0?0:v.at(i-1)}
+function send(tries){
+  fetch(API,{method:"POST",credentials:"omit",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload())})
+   .then(r=>r.json()).then(j=>{if(j&&j.ok){sending=false;sv.step=DONE;try{localStorage.removeItem(KEY)}catch(e){}draw()}else throw new Error("bad")})
+   .catch(()=>{if(tries<2){setTimeout(()=>send(tries+1),1500*(tries+1))}else{sending=false;err=T("Не удалось отправить. Проверьте интернет и нажмите «Отправить» ещё раз.");draw(true)}})}
+$("next").onclick=()=>{if(!ok()||sending)return;if(isLast()){sending=true;err="";draw(true);send(0);return}sv.step=next();err="";dir="fwd";draw()};
+$("back").onclick=()=>{if(sv.step>0){sv.step=prev();err="";dir="back";draw();dir="fwd"}};
 document.querySelectorAll(".lng button").forEach(b=>b.onclick=()=>{if(lang===b.dataset.l)return;lang=b.dataset.l;try{localStorage.setItem(LKEY,lang)}catch(e){}buzz();draw(true)});
-$("back").onclick=()=>{if(sv.step>0){sv.step--;err="";dir="back";draw();dir="fwd"}};
 function startDrag(e,row){
   e.preventDefault();const list=$("rklist");row.classList.add("drag");buzz();
   const pid=e.pointerId;try{e.target.setPointerCapture(pid)}catch(_){}
-  let lastY=e.clientY;
-  const move=ev=>{if(ev.pointerId!==pid)return;lastY=ev.clientY;
+  const move=ev=>{if(ev.pointerId!==pid)return;
     if(ev.clientY<90)window.scrollBy(0,-12);else if(ev.clientY>window.innerHeight-110)window.scrollBy(0,12);
     const rows=[...list.querySelectorAll(".rk")].filter(x=>x!==row);
     let before=null;for(const x of rows){const rc=x.getBoundingClientRect();if(ev.clientY<rc.top+rc.height/2){before=x;break}}
-    if(before!==row&&before!==row.nextElementSibling){if(before)list.insertBefore(row,before);else list.appendChild(row);buzz()}
-    [...list.querySelectorAll(".rk")].forEach((x,k)=>{const n=x.querySelector(".n");if(n)n.textContent=k+1})};
+    if(before!==row&&before!==row.nextElementSibling){if(before)list.insertBefore(row,before);else list.appendChild(row);buzz()}};
   const up=ev=>{if(ev.pointerId!==pid)return;window.removeEventListener("pointermove",move);window.removeEventListener("pointerup",up);window.removeEventListener("pointercancel",up);
-    const old=sv.rank.indexOf(Number(row.dataset.id));sv.rank=[...list.querySelectorAll(".rk")].map(x=>Number(x.dataset.id));flashId=Number(row.dataset.id);
-    const ni=sv.rank.indexOf(flashId);if(ni<3&&old>=3){upId=flashId;buzz2()}draw(true)};
+    const ord=[...list.querySelectorAll(".rk")].map(x=>Number(x.dataset.id));const id=Number(row.dataset.id),np=sv.picks.length;
+    const picked=ord.filter(z=>sv.picks.includes(z)),rest=ord.filter(z=>!sv.picks.includes(z));
+    if(ord.indexOf(id)<np&&!sv.picks.includes(id)&&np<3){sv.picks=picked.concat([id]);sv.rank=sv.picks.concat(rest.filter(z=>z!==id))}
+    else if(ord.indexOf(id)>=np&&sv.picks.includes(id)){sv.picks=picked.filter(z=>z!==id);sv.rank=sv.picks.concat(rest.slice(0,0),ord.filter(z=>!sv.picks.includes(z)))}
+    else{sv.picks=picked;sv.rank=picked.concat(rest)}
+    flashId=id;draw(true)};
   window.addEventListener("pointermove",move);window.addEventListener("pointerup",up);window.addEventListener("pointercancel",up)}
 draw();
 }
