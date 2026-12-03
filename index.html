@@ -121,13 +121,16 @@ input.other:focus,textarea:focus{outline:none;border-color:var(--g);box-shadow:0
 .lbx{position:fixed;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#1c1c1c;font-size:22px;font-weight:700}
 .vk{border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px;background:#fff}
 .vkt{font-size:20px;font-weight:800;color:var(--ink);margin-bottom:10px}
-.vkl{font-size:14px;color:var(--ink);line-height:1.6}
-.vkl .st{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#1d5f3f;color:#fff;font-size:8px;font-weight:800;vertical-align:-4px;margin:0 2px}
+.vkl{font-size:14px;color:var(--ink);line-height:1.5;display:flex;flex-wrap:wrap;align-items:center;column-gap:4px;row-gap:2px}
+.vkl>span,.vkl>b{white-space:nowrap}
+.vkl .st{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#1d5f3f;color:#fff;font-size:8px;font-weight:800;line-height:1;flex:none}
 .vkl .g{color:var(--g)}.vkl .mut{color:var(--mut)}
 .vkb{position:relative;height:12px;border-radius:99px;background:#f0f0f0;margin:12px 0 6px;overflow:hidden}
 .vkb i{position:absolute;left:0;top:0;bottom:0;width:50%;border-radius:99px;background:repeating-linear-gradient(135deg,#2c9d62 0 8px,#3aa96f 8px 16px)}
 .vkb s{position:absolute;top:0;bottom:0;width:1px;background:rgba(0,0,0,.12)}
-.vks{display:flex;justify-content:space-between;font-size:11.5px;color:#a0a0a0}
+.vks{position:relative;height:16px;font-size:11.5px;color:#a0a0a0}
+.vks span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.vks span.l{transform:none}.vks span.r{transform:translateX(-100%)}
 .scale.s11{grid-template-columns:repeat(11,minmax(0,1fr));gap:4px}
 .scale.s11 button{height:48px;font-size:16px;border-radius:10px}
 @media(max-width:420px){.scale.s11{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}}
@@ -242,7 +245,7 @@ function scale(c,key,from,to,lo,hi,cls){const fr=h("div","rate-frame");fr.append
 function scaleRow(fr,key,from,to,lo,hi){const sc=h("div","scale"+(to===10?" s11":""));for(let n=from;n<=to;n++){const x=h("button",sv[key]===n?"on":"",String(n));x.type="button";x.setAttribute("aria-pressed",sv[key]===n);x.onclick=()=>{sv[key]=n;buzz();draw(true)};sc.appendChild(x)}fr.appendChild(sc);const en=h("div","ends");en.appendChild(h("span","",T(lo)));en.appendChild(h("span","",T(hi)));fr.appendChild(en)}
 function shot(c,src,alt){const f=h("button","shot");f.type="button";f.setAttribute("aria-label",T(alt)+". "+T("Нажмите, чтобы увеличить"));const im=document.createElement("img");im.src=src;im.alt=T(alt);f.appendChild(im);f.appendChild(h("span","zoom",T("Нажмите, чтобы увеличить")));f.onclick=()=>lightbox(src,T(alt));c.appendChild(f)}
 function lightbox(src,alt){const o=h("div","lb");o.setAttribute("role","dialog");o.setAttribute("aria-label",alt);const x=h("button","lbx","×");x.type="button";x.setAttribute("aria-label",T("Закрыть"));const im=document.createElement("img");im.src=src;im.alt=alt;o.appendChild(x);o.appendChild(im);const close=()=>{o.remove();document.removeEventListener("keydown",esc)};const esc=e=>{if(e.key==="Escape")close()};x.onclick=close;o.onclick=e=>{if(e.target===o)close()};document.addEventListener("keydown",esc);document.body.appendChild(o);x.focus()}
-function vk(c){const f=h("div","vk");f.setAttribute("role","img");f.setAttribute("aria-label",T("Блок «Ваш вклад» в новом интерфейсе"));f.appendChild(h("div","vkt",T("Ваш вклад")));const l=h("div","vkl");l.appendChild(h("span","",T("Осталось")+" "));l.appendChild(h("span","st","ST"));l.appendChild(h("b","g"," 60"));l.appendChild(h("b",""," "+T("из")+" 120."));l.appendChild(h("span","mut"," "+T("Текущий баланс: 60.")));f.appendChild(l);const bar=h("div","vkb");bar.appendChild(h("i"));[25,50,75].forEach(n=>{const t=h("s");t.style.left=n+"%";bar.appendChild(t)});f.appendChild(bar);const sc=h("div","vks");["0%","25%","50%","75%","100%"].forEach(z=>sc.appendChild(h("span","",z)));f.appendChild(sc);c.appendChild(f)}
+function vk(c){const f=h("div","vk");f.setAttribute("role","img");f.setAttribute("aria-label",T("Блок «Ваш вклад» в новом интерфейсе"));f.appendChild(h("div","vkt",T("Ваш вклад")));const l=h("div","vkl");l.appendChild(h("span","",T("Осталось")));l.appendChild(h("span","st","ST"));const nb=h("span","");nb.appendChild(h("b","g","60"));nb.appendChild(h("b",""," "+T("из")+" 120."));l.appendChild(nb);l.appendChild(h("span","mut",T("Текущий баланс: 60.")));f.appendChild(l);const bar=h("div","vkb");bar.appendChild(h("i"));[25,50,75].forEach(n=>{const t=h("s");t.style.left=n+"%";bar.appendChild(t)});f.appendChild(bar);const sc=h("div","vks");[0,25,50,75,100].forEach(n=>{const t=h("span","",n+"%");t.style.left=n+"%";if(n===0)t.className="l";else if(n===100)t.className="r";sc.appendChild(t)});f.appendChild(sc);c.appendChild(f)}
 
 const STEPS=[
  {show:()=>true,ok:()=>!!sv.role&&(sv.role!=="Другое"||len(sv.roleOther)>=2),render(b){
