@@ -146,6 +146,21 @@ input.other:focus,textarea:focus{outline:none;border-color:var(--g);box-shadow:0
 .stat.done{background:var(--g50);color:var(--g6);border-color:var(--g)}
 .q.sm{font-size:14px;margin-top:14px}
 .rk .qt:disabled{opacity:.35;cursor:not-allowed}
+.agrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.agrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+.acc{display:flex;flex-direction:column;text-align:left;padding:0;border:1.5px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.acc .th{position:relative;aspect-ratio:4/3;background:#ececec}.acc .th img{width:100%;height:100%;object-fit:cover;display:block}
+.acc .ck{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.92);border:1.5px solid #cdcdcd;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}
+.acc.on{border-color:var(--g);box-shadow:0 0 0 2px var(--g100)}.acc.on .ck{background:var(--g);border-color:var(--g)}
+.acc:disabled{opacity:.45;cursor:not-allowed}
+.acc .bd{padding:8px 9px 10px;display:flex;flex-direction:column;gap:8px;flex:1}
+.acc .nm{font-size:13px;font-weight:500;color:var(--ink);line-height:1.3;overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
+@media(max-width:400px){.agrid{grid-template-columns:minmax(0,1fr)}.acc{flex-direction:row;align-items:stretch}.acc .th{width:104px;flex:none;aspect-ratio:auto;min-height:96px}.acc .ck{top:6px;right:6px;width:24px;height:24px}}
+.acc .chs{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}
+.acc .c{font-size:11px;font-weight:600;line-height:1;padding:4px 6px;border-radius:99px;white-space:nowrap;background:#f2f2f2;color:var(--ink2)}
+.acc .st2{background:none;padding-left:0;color:var(--g6);display:inline-flex;align-items:center;gap:3px}.acc .st2 i{font-style:normal;display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#1d5f3f;color:#fff;font-size:6.5px;font-weight:800}
+.acc .hd.e{background:#e3f6ea;color:#1d7e4e}.acc .hd.m{background:#fff2d9;color:#9a6b00}.acc .hd.x{background:#ffe0e5;color:#c0243f}
+.acc .dl2{background:#d92b45;color:#fff}
 .opts.acts .opt{align-items:flex-start}
 .opts.acts .mk{margin-top:2px}
 .opt .tm{color:var(--mut);white-space:nowrap}
@@ -168,15 +183,15 @@ const INVOLVE=["Да, сам(а) выполнял(а) и отправлял(а) 
 const BAR=["Компания собрала 60 из 120 Social tokens годовой цели","Компания выполнила 60 активностей из 120","Компания на 60-м месте из 120 в рейтинге","Не понимаю, что она показывает"];
 const MISSING=["Что именно нужно сделать","Срок выполнения","Сколько баллов даёт активность","Чем подтвердить выполнение","Пример, как это сделали другие"];
 const ACTS=[
- {id:1,t:"Сдайте отчетность своевременно",time:"~1 час"},
- {id:2,t:"Заполните профиль компании",time:"~1 час"},
- {id:3,t:"Опубликуйте собственное ИИ-решение на витрине AlemPlus",time:"~1 час"},
- {id:4,t:"Станьте участником со стендом на Digital Bridge",time:"~1 час"},
- {id:5,t:"Приобретите билеты на Digital Bridge",time:"~1 час"},
- {id:6,t:"Подайте запрос на стажера в рамках программы Tomorrow School",time:"~1 час"},
- {id:7,t:"Предоставьте обратную связь о первом месяце стажировки в Tomorrow School",time:"~1 час"},
- {id:8,t:"Предоставьте обратную связь по итогам стажировки в Tomorrow School",time:"~1 час"},
- {id:9,t:"Проведите гостевую лекцию или воркшоп в партнерских университетах (офлайн)",time:"~1 час"}
+ {id:1,t:"Сдайте отчетность своевременно",time:"1 час",hard:"Легко",dl:"до 1 янв"},
+ {id:2,t:"Заполните профиль компании",time:"1 час",hard:"Легко",dl:""},
+ {id:3,t:"Опубликуйте собственное ИИ-решение на витрине AlemPlus",time:"1 час",hard:"Легко",dl:""},
+ {id:4,t:"Станьте участником со стендом на Digital Bridge",time:"1 час",hard:"Средне",dl:"до 1 окт"},
+ {id:5,t:"Приобретите билеты на Digital Bridge",time:"1 час",hard:"Легко",dl:"до 1 окт"},
+ {id:6,t:"Подайте запрос на стажера в рамках программы Tomorrow School",time:"1 час",hard:"Средне",dl:""},
+ {id:7,t:"Предоставьте обратную связь о первом месяце стажировки в Tomorrow School",time:"1 час",hard:"Легко",dl:""},
+ {id:8,t:"Предоставьте обратную связь по итогам стажировки в Tomorrow School",time:"1 час",hard:"Легко",dl:""},
+ {id:9,t:"Проведите гостевую лекцию или воркшоп в партнерских университетах (офлайн)",time:"1 час",hard:"Сложно",dl:""}
 ];
 const DIFFS=["Непонятно, какие активности засчитываются","Сложно подтвердить выполнение","Не видно, сколько осталось до выполнения плана","Активности не подходят нашей компании","Не хватает времени или людей","Непонятно, что компания получает за выполнение","Трудностей нет","Другое"];
 const USEFUL=["Напоминания о сроках","Шаблоны и примеры выполненных активностей","Больше активностей под разные типы компаний","Понятный расчёт баллов","Видеть результаты других компаний"];
@@ -203,7 +218,7 @@ const KZ={
 "Какие 3 активности ваша компания скорее всего выполнит в этом году?":"Компанияңыз биыл қай 3 белсенділікті орындауы ықтимал?",
 "Отметьте ровно 3. Порядок можно менять стрелками: сверху — самые вероятные.":"Дәл 3-ін белгілеңіз. Ретін көрсеткілермен өзгертуге болады: жоғарыда — ең ықтималдары.",
 "Выбрано: ":"Таңдалды: "," из 3":" / 3","Ваш выбор":"Сіздің таңдауыңыз","Остальные":"Қалғандары","Выбрать":"Таңдау","Выбрано":"Таңдалды",
-"С чего бы вы начали?":"Неден бастар едіңіз?","Расставьте активности от самой приоритетной (1) к наименее важной стрелками.":"Белсенділіктерді ең басымынан (1) ең аз маңыздысына дейін көрсеткілермен орналастырыңыз.","Ваш топ-3":"Сіздің топ-3","Перетащить":"Сүйреп жылжыту","Выше":"Жоғары","Ниже":"Төмен","~1 час":"~1 сағат",
+"С чего бы вы начали?":"Неден бастар едіңіз?","Расставьте активности от самой приоритетной (1) к наименее важной стрелками.":"Белсенділіктерді ең басымынан (1) ең аз маңыздысына дейін көрсеткілермен орналастырыңыз.","Ваш топ-3":"Сіздің топ-3","1 час":"1 сағат","Легко":"Оңай","Средне":"Орташа","Сложно":"Қиын","до 1 янв":"1 қаңт. дейін","до 1 окт":"1 қаз. дейін","Перетащить":"Сүйреп жылжыту","Выше":"Жоғары","Ниже":"Төмен","~1 час":"~1 сағат",
 "Сдайте отчетность своевременно":"Есептілікті уақтылы тапсырыңыз","Заполните профиль компании":"Компания профилін толтырыңыз",
 "Опубликуйте собственное ИИ-решение на витрине AlemPlus":"AlemPlus витринасында өз ЖИ-шешіміңізді жариялаңыз",
 "Станьте участником со стендом на Digital Bridge":"Digital Bridge-ге стендпен қатысушы болыңыз","Приобретите билеты на Digital Bridge":"Digital Bridge-ге билет сатып алыңыз",
@@ -277,8 +292,10 @@ const STEPS=[
    if(sv.clarity>0&&sv.clarity<=3){qhead(c,"Чего не хватает в описании?","несколько ответов");multi(c,MISSING,"missing",0)}b.appendChild(c)}},
  {show:()=>true,ok:()=>sv.picks.length===3,render(b){blk(b,"Блок 2 · Новый интерфейс");const c=h("div","card");qhead(c,"Какие 3 активности ваша компания скорее всего выполнит в этом году?","выберите ровно 3");
    c.appendChild(h("span","stat"+(sv.picks.length===3?" done":""),T("Выбрано: ")+sv.picks.length+T(" из 3")));
-   const o=h("div","opts acts");ACTS.forEach(a=>{const on=sv.picks.includes(a.id),full=sv.picks.length>=3&&!on;const x=h("button","opt chk"+(on?" on":""));x.type="button";x.disabled=full;x.setAttribute("aria-pressed",on);x.appendChild(h("span","mk"));
-     const s=h("span","ot");s.appendChild(document.createTextNode(T(a.t)+" · "));s.appendChild(h("span","tm",T(a.time)));x.appendChild(s);
+   const o=h("div","agrid");ACTS.forEach(a=>{const on=sv.picks.includes(a.id),full=sv.picks.length>=3&&!on;const x=h("button","acc"+(on?" on":""));x.type="button";x.disabled=full;x.setAttribute("aria-pressed",on);
+     const th=h("div","th");const im=document.createElement("img");im.src="assets/acts/a"+a.id+".jpg";im.alt="";th.appendChild(im);th.appendChild(h("span","ck",on?"✓":""));x.appendChild(th);
+     const bd=h("div","bd");bd.appendChild(h("span","nm",T(a.t)));const ch=h("div","chs");const st=h("span","c st2");st.appendChild(h("i","","ST"));st.appendChild(document.createTextNode("10"));ch.appendChild(st);
+     ch.appendChild(h("span","c hd "+({"Легко":"e","Средне":"m","Сложно":"x"})[a.hard],T(a.hard)));ch.appendChild(h("span","c tm2","🕐 "+T(a.time)));if(a.dl)ch.appendChild(h("span","c dl2",T(a.dl)));bd.appendChild(ch);x.appendChild(bd);
      x.onclick=()=>{sv.picks=on?sv.picks.filter(z=>z!==a.id):sv.picks.concat([a.id]);if(!sv.ranked)sv.rank=sv.picks.concat(ACTS.map(z=>z.id).filter(z=>!sv.picks.includes(z)));buzz();draw(true)};o.appendChild(x)});
    c.appendChild(o);b.appendChild(c)}},
  {show:()=>true,ok:()=>true,render(b){blk(b,"Блок 2 · Новый интерфейс");
